@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geburtstagsquiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #E9EEFB; --bg2: #C9D4F2; --panel: #FFFFFF; --ink: #0E1A47; --muted: #55608A;
+    --line: #8A96C4; --gold: #B8860B; --lock: #E8891C; --right: #1E9E5A; --wrong: #C8323C;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #050A2A; --bg2: #18236A; --panel: #0B1544; --ink: #F2F4FF; --muted: #9AA6D8;
+      --line: #5B6BC0; --gold: #F2C14E; --lock: #F39A2B; --right: #2DBE6C; --wrong: #E0444F;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; overflow: hidden;
+    background: radial-gradient(ellipse at 40% 0%, var(--bg2), var(--bg) 70%);
+    color: var(--ink); font-family: "Barlow", system-ui, sans-serif;
+    font-size: clamp(1rem, 1.5vw, 1.6rem); line-height: 1.4;
+  }
+  .hidden { display: none !important; }
+  .cond { font-family: "Barlow Condensed", system-ui, sans-serif; font-weight: 700; }
+  section { height: 100%; padding: 3vh 3vw; }
+
+  button { font: inherit; color: var(--ink); cursor: pointer; background: var(--panel); border: 2px solid var(--line); }
+  button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  button:disabled { cursor: default; }
+  .btn { padding: .5em 1.6em; border-radius: 2rem; border-color: var(--gold);
+    font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.2em; }
+  .btn.lock { background: var(--lock); border-color: var(--lock); color: #111; }
+  .btn.quiet { border-color: var(--line); color: var(--muted); font-size: 1em; }
+  kbd { font-family: inherit; font-size: .75em; border: 1px solid var(--line); border-radius: .3em; padding: 0 .35em; color: var(--muted); }
+
+  /* Start */
+  #start { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  #start h1 { font-size: clamp(2.5rem, 7vw, 7rem); line-height: 1; margin: 0 0 1.5rem; }
+  #start p { color: var(--muted); max-width: 40ch; margin: 0 0 2rem; }
+  .startBtns { display: flex; gap: 1rem; }
+  .keys { margin-top: 2.5rem; font-size: .75em; color: var(--muted); }
+
+  /* Spiel */
+  #game { display: grid; grid-template-columns: 1fr minmax(14rem, 22vw); gap: 3vw; }
+  .main { display: flex; flex-direction: column; gap: 2.2vh; min-width: 0; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .jokers { display: flex; gap: 1.2vw; }
+  .joker { width: 6vw; min-width: 4.5rem; aspect-ratio: 3/2; border-radius: 50%; border: 3px solid var(--gold);
+    display: grid; place-items: center; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.3em; position: relative; }
+  .joker svg { width: 45%; fill: var(--ink); }
+  .joker:disabled { opacity: .35; }
+  .joker.used::after { content: ""; position: absolute; left: 8%; right: 8%; top: 50%; height: 3px; background: var(--wrong); transform: rotate(-25deg); }
+  .now { font-size: 1.5em; color: var(--gold); text-align: right; line-height: 1.1; }
+  .now small { display: block; font-size: .55em; color: var(--muted); font-family: "Barlow", sans-serif; font-weight: 600; }
+
+  .stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .helper { min-width: 55%; background: var(--panel); border: 2px solid var(--line); border-radius: 1rem; padding: 1.2rem 2rem; }
+  .bars { display: flex; gap: 2vw; height: 22vh; align-items: flex-end; text-align: center; }
+  .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+  .bar .fill { width: 100%; background: var(--gold); border-radius: .3rem .3rem 0 0; transform-origin: bottom; animation: grow 1s ease; }
+  @keyframes grow { from { transform: scaleY(0); } }
+  .phone { font-style: italic; font-size: 1.2em; margin: 0; }
+
+  .row { position: relative; }
+  .row::before { content: ""; position: absolute; left: -3vw; right: -3vw; top: 50%; height: 2px; background: var(--line); }
+  .shape { position: relative; padding: 2px; background: var(--line);
+    clip-path: polygon(1.6rem 0, calc(100% - 1.6rem) 0, 100% 50%, calc(100% - 1.6rem) 100%, 1.6rem 100%, 0 50%); }
+  .shape > .inner { clip-path: inherit; background: var(--panel); padding: 1.6vh 2.6rem; }
+  .question .inner { text-align: center; font-weight: 600; font-size: 1.35em; min-height: 14vh; display: grid; place-items: center; }
+
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6vh 2vw; }
+  .answer { background: none; border: 0; padding: 0; width: 100%; text-align: left; color: inherit; }
+  .answer .inner { display: flex; gap: .6rem; font-size: 1.15em; }
+  .answer .letter { color: var(--gold); }
+  .answer:not(:disabled):hover .shape { background: var(--gold); }
+  .answer.gone { visibility: hidden; }
+  .answer.pending .shape { background: var(--lock); padding: 4px; }
+  .answer.selected .shape, .answer.selected .inner { background: var(--lock); color: #111; }
+  .answer.right .shape, .answer.right .inner { background: var(--right); color: #fff; animation: blink .4s 3; }
+  .answer.wrong .shape, .answer.wrong .inner { background: var(--wrong); color: #fff; }
+  .answer.selected .letter, .answer.right .letter, .answer.wrong .letter { color: inherit; }
+  @keyframes blink { 50% { opacity: .55; } }
+
+  .controls { display: flex; justify-content: center; align-items: center; gap: 1rem; min-height: 3.2em; }
+
+  .ladder { list-style: none; margin: 0; padding: 1rem; background: var(--panel); border: 2px solid var(--line); border-radius: 1rem;
+    display: flex; flex-direction: column; justify-content: center; }
+  .ladder li { display: flex; justify-content: space-between; padding: .15em .8em; border-radius: 2rem; color: var(--muted); font-size: 1.1em; }
+  .ladder li.safe { color: var(--gold); }
+  .ladder li.done { opacity: .45; }
+  .ladder li.current { background: var(--lock); color: #111; }
+
+  /* Ergebnis */
+  #result { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  #result h2 { font-size: 3em; margin: 0; }
+  .win { font-size: clamp(4rem, 12vw, 10rem); color: var(--gold); line-height: 1.1; }
+  #result p { color: var(--muted); margin-bottom: 2rem; }
+
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+  @media (prefers-reduced-motion: reduce) {
+    #confetti { display: none; }
+    .answer.right .shape, .answer.right .inner, .bar .fill { animation: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<section id="start">
+  <h1 class="cond" id="title"></h1>
+  <p id="intro"></p>
+  <div class="startBtns">
+    <button class="btn" id="startBtn">Spiel starten</button>
+    <button class="btn quiet" id="fsBtn">Vollbild</button>
+  </div>
+  <div class="keys">
+    Tastatur: <kbd>A</kbd>–<kbd>D</kbd> Antwort wählen · <kbd>Enter</kbd> einloggen / weiter ·
+    <kbd>1</kbd> 50:50 · <kbd>2</kbd> Publikum · <kbd>3</kbd> Telefon · <kbd>F</kbd> Vollbild
+  </div>
+</section>
+
+<section id="game" class="hidden">
+  <div class="main">
+    <div class="top">
+      <div class="jokers">
+        <button class="joker" id="j50" aria-label="50:50-Joker">50:50</button>
+        <button class="joker" id="jAud" aria-label="Publikumsjoker"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M1 20c0-4 3-6 6-6s6 2 6 6zM11 20c0-4 3-6 6-6s6 2 6 6z"/></svg></button>
+        <button class="joker" id="jTel" aria-label="Telefonjoker"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></button>
+      </div>
+      <div class="now cond" id="now"></div>
+    </div>
+    <div class="stage"><div class="helper hidden" id="helper" aria-live="polite"></div></div>
+    <div class="row question"><div class="shape"><div class="inner" id="question"></div></div></div>
+    <div class="answers" id="answers"></div>
+    <div class="controls">
+      <button class="btn lock hidden" id="lockBtn"></button>
+      <button class="btn hidden" id="nextBtn">Nächste Frage</button>
+      <button class="btn quiet hidden" id="quitBtn">Aussteigen</button>
+    </div>
+  </div>
+  <ol class="ladder cond" id="ladder"></ol>
+</section>
+
+<section id="result" class="hidden">
+  <h2 class="cond" id="resultTitle"></h2>
+  <div class="win cond" id="win"></div>
+  <p id="resultText"></p>
+  <button class="btn" id="againBtn">Nochmal spielen</button>
+</section>
+
+<script>
+/* =========================================================
+   HIER ANPASSEN
+   ========================================================= */
+const CONFIG = {
+  title: "Wer kennt Anna am besten?",
+  intro: "Beantworte die Fragen rund ums Geburtstagskind. Drei Joker helfen dir dabei.",
+  lockDelay: 2500   // Spannungspause nach dem Einloggen (ms)
+};
+
+// Jede Frage hat genau 4 Antworten (A–D).
+// correct = Index der richtigen Antwort (0 = A, 1 = B, 2 = C, 3 = D)
+// telefon = optional: eigener Text für den Telefonjoker
+const QUESTIONS = [
+  {
+    q: "Beispiel: In welchem Jahr ist Anna geboren?",
+    answers: ["1990", "1992", "1994", "1996"],
+    correct: 1,
+    telefon: "Hier ist ihre Mama. Ich war dabei – es war 1992!"
+  },
+  {
+    q: "Beispiel: Was ist ihr Lieblingsessen?",
+    answers: ["Pizza", "Käsespätzle", "Sushi", "Currywurst"],
+    correct: 1
+  },
+  {
+    q: "Beispiel: Wohin ging ihr erster Urlaub ohne Eltern?",
+    answers: ["Gardasee", "Mallorca", "Amsterdam", "Prag"],
+    correct: 0
+  },
+];
+/* ========================================================= */
+
+const CLASSIC = [50, 100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 500000, 1000000];
+const N = QUESTIONS.length;
+const LADDER = N === 15 ? CLASSIC : QUESTIONS.map((_, i) => CLASSIC[N === 1 ? 14 : Math.round(i * 14 / (N - 1))]);
+const SAFE = [Math.floor(N / 3) - 1, Math.floor(2 * N / 3) - 1].filter(i => i >= 0 && i < N - 1);
+const LETTERS = ["A", "B", "C", "D"];
+const JOKERS = ["j50", "jAud", "jTel"];
+const $ = id => document.getElementById(id);
+const euro = v => v.toLocaleString("de-DE") + " €";
+
+// Spielzustand
+const S = { phase: "start", current: 0, used: [], removed: [], pending: null, selected: null, helper: null, result: null };
+
+$("title").textContent = CONFIG.title;
+$("intro").textContent = CONFIG.intro;
+document.title = CONFIG.title;
+
+/* ---------- Spiellogik ---------- */
+function secured() {
+  const reached = SAFE.filter(i => i < S.current);
+  return reached.length ? LADDER[reached[reached.length - 1]] : 0;
+}
+
+function startGame() { S.current = 0; S.used = []; S.result = null; newQuestion(); }
+
+function newQuestion() {
+  Object.assign(S, { phase: "question", removed: [], pending: null, selected: null, helper: null });
+  quitArmed = false;
+  render();
+}
+
+function pick(i) {
+  if (S.phase !== "question" || S.removed.includes(i)) return;
+  S.pending = i;
+  render();
+}
+
+function lockIn() {
+  if (S.phase !== "question" || S.pending === null) return;
+  S.selected = S.pending; S.pending = null; S.phase = "locked";
+  render();
+  setTimeout(() => {
+    const ok = S.selected === QUESTIONS[S.current].correct;
+    S.phase = "reveal";
+    render();
+    if (!ok) setTimeout(() => finish("lost"), 3000);
+    else if (S.current === N - 1) setTimeout(() => finish("won"), 2500);
+  }, CONFIG.lockDelay);
+}
+
+function canNext() {
+  return S.phase === "reveal" && S.selected === QUESTIONS[S.current].correct && S.current < N - 1;
+}
+
+function next() {
+  if (!canNext()) return;
+  S.current++;
+  newQuestion();
+}
+
+function joker(id) {
+  if (S.phase !== "question" || S.used.includes(id)) return;
+  const q = QUESTIONS[S.current];
+  const visible = () => [0, 1, 2, 3].filter(i => !S.removed.includes(i));
+  S.used.push(id);
+
+  if (id === "j50") {
+    S.removed = [0, 1, 2, 3].filter(i => i !== q.correct).sort(() => Math.random() - .5).slice(0, 2);
+    if (S.removed.includes(S.pending)) S.pending = null;
+  }
+  if (id === "jAud") {
+    // Publikum liegt meist richtig, bei späteren Fragen unsicherer
+    const confidence = 0.75 - 0.35 * (S.current / Math.max(1, N - 1));
+    const votes = [0, 0, 0, 0];
+    votes[q.correct] = Math.round(100 * (confidence + Math.random() * 0.15));
+    let rest = 100 - votes[q.correct];
+    const others = visible().filter(i => i !== q.correct);
+    others.forEach((i, k) => {
+      const v = k === others.length - 1 ? rest : Math.round(rest * Math.random());
+      votes[i] = v; rest -= v;
+    });
+    S.helper = { type: "aud", votes };
+  }
+  if (id === "jTel") {
+    let msg = q.telefon;
+    if (!msg) {
+      const sure = Math.random() < 0.8;
+      const vis = visible();
+      const p = sure ? q.correct : vis[Math.floor(Math.random() * vis.length)];
+      msg = sure
+        ? `Ich bin mir ziemlich sicher: ${LETTERS[p]}, ${q.answers[p]}.`
+        : `Puh, schwierig … ich würde auf ${LETTERS[p]} tippen, aber verlass dich nicht drauf.`;
+    }
+    S.helper = { type: "tel", msg };
+  }
+  render();
+}
+
+let quitArmed = false, quitTimer;
+function quit() {
+  if (S.phase !== "question") return;
+  if (!quitArmed) {           // erster Klick fragt nach, zweiter bestätigt
+    quitArmed = true;
+    render();
+    clearTimeout(quitTimer);
+    quitTimer = setTimeout(() => { quitArmed = false; render(); }, 3000);
+    return;
+  }
+  finish("quit");
+}
+
+function finish(reason) {
+  if (reason === "won") S.result = { title: "Alle Fragen richtig!", amount: LADDER[N - 1], text: "Du kennst das Geburtstagskind wie kein anderer." };
+  else if (reason === "quit") S.result = { title: "Ausgestiegen", amount: S.current > 0 ? LADDER[S.current - 1] : 0, text: "Klug gespielt. Diesen Betrag nimmst du mit." };
+  else {
+    const a = secured();
+    S.result = { title: "Leider falsch", amount: a, text: a > 0 ? "Zum Glück war eine Sicherheitsstufe erreicht." : "Diesmal ging's leer aus." };
+  }
+  S.phase = "end";
+  render();
+  if (reason === "won") confetti();
+}
+
+/* ---------- Darstellung ---------- */
+let lastHelper = null;
+
+function render() {
+  const screen = S.phase === "start" ? "start" : S.phase === "end" ? "result" : "game";
+  ["start", "game", "result"].forEach(s => $(s).classList.toggle("hidden", s !== screen));
+
+  if (screen === "result") {
+    $("resultTitle").textContent = S.result.title;
+    $("win").textContent = euro(S.result.amount);
+    $("resultText").textContent = S.result.text;
+    return;
+  }
+  if (screen !== "game") return;
+
+  const q = QUESTIONS[S.current];
+  $("now").innerHTML = `Frage ${S.current + 1} · ${euro(LADDER[S.current])}<small>Gesichert: ${euro(secured())}</small>`;
+
+  JOKERS.forEach(id => {
+    $(id).classList.toggle("used", S.used.includes(id));
+    $(id).disabled = S.used.includes(id) || S.phase !== "question";
+  });
+
+  $("question").textContent = q.q;
+  $("answers").innerHTML = "";
+  q.answers.forEach((text, i) => {
+    const b = document.createElement("button");
+    b.className = "answer row";
+    b.innerHTML = `<div class="shape"><div class="inner"><span class="letter cond">${LETTERS[i]}:</span><span></span></div></div>`;
+    b.querySelector(".inner span:last-child").textContent = text;
+    if (S.removed.includes(i)) b.classList.add("gone");
+    if (S.phase === "question" && S.pending === i) b.classList.add("pending");
+    if (S.phase === "locked" && S.selected === i) b.classList.add("selected");
+    if (S.phase === "reveal") {
+      if (i === q.correct) b.classList.add("right");
+      else if (i === S.selected) b.classList.add("wrong");
+    }
+    b.disabled = S.phase !== "question";
+    b.onclick = () => pick(i);
+    $("answers").appendChild(b);
+  });
+
+  if (S.helper !== lastHelper) {   // nur neu zeichnen, wenn sich der Joker-Inhalt ändert
+    lastHelper = S.helper;
+    const h = $("helper");
+    h.classList.toggle("hidden", !S.helper);
+    if (S.helper?.type === "aud") {
+      h.innerHTML = `<div class="bars">${S.helper.votes.map((v, i) => `
+        <div class="bar"><span>${S.removed.includes(i) ? "" : v + " %"}</span>
+        <div class="fill" style="height:${v * 0.85}%"></div><b class="cond">${LETTERS[i]}</b></div>`).join("")}</div>`;
+    } else if (S.helper?.type === "tel") {
+      h.innerHTML = `<p class="phone"></p>`;
+      h.querySelector(".phone").textContent = "„" + S.helper.msg + "“";
+    }
+  }
+
+  $("lockBtn").classList.toggle("hidden", !(S.phase === "question" && S.pending !== null));
+  if (S.pending !== null) $("lockBtn").textContent = `Antwort ${LETTERS[S.pending]} einloggen`;
+  $("nextBtn").classList.toggle("hidden", !canNext());
+  $("quitBtn").classList.toggle("hidden", S.phase !== "question");
+  $("quitBtn").textContent = quitArmed ? "Wirklich aussteigen?" : "Aussteigen";
+
+  $("ladder").innerHTML = "";
+  for (let i = N - 1; i >= 0; i--) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${i + 1}</span><span>${euro(LADDER[i])}</span>`;
+    if (SAFE.includes(i)) li.classList.add("safe");
+    if (i < S.current) li.classList.add("done");
+    if (i === S.current) li.classList.add("current");
+    $("ladder").appendChild(li);
+  }
+}
+
+/* ---------- Bedienung: Maus und Tastatur ---------- */
+$("startBtn").onclick = startGame;
+$("againBtn").onclick = startGame;
+$("lockBtn").onclick = lockIn;
+$("nextBtn").onclick = next;
+$("quitBtn").onclick = quit;
+JOKERS.forEach(id => $(id).onclick = () => joker(id));
+$("fsBtn").onclick = () => document.documentElement.requestFullscreen?.();
+
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  if (k === "f") return document.documentElement.requestFullscreen?.();
+  if (["a", "b", "c", "d"].includes(k)) return pick(LETTERS.indexOf(k.toUpperCase()));
+  if (["1", "2", "3"].includes(k)) return joker(JOKERS[+k - 1]);
+  if (k === "enter") {
+    e.preventDefault();
+    if (S.phase === "start" || S.phase === "end") startGame();
+    else if (S.phase === "question") lockIn();
+    else next();
+  }
+});
+
+/* ---------- Konfetti beim Gesamtsieg ---------- */
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = $("confetti"), ctx = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const colors = ["#F2C14E", "#FFFFFF", "#5B6BC0", "#F39A2B"];
+  const p = Array.from({ length: 220 }, () => ({
+    x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5,
+    w: 8 + Math.random() * 8, h: 12 + Math.random() * 10,
+    vy: 2 + Math.random() * 3, vx: -1.5 + Math.random() * 3,
+    r: Math.random() * 3, vr: -.1 + Math.random() * .2,
+    col: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let f = 0;
+  (function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    p.forEach(o => {
+      o.x += o.vx; o.y += o.vy; o.r += o.vr;
+      ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.r);
+      ctx.fillStyle = o.col; ctx.fillRect(-o.w / 2, -o.h / 2, o.w, o.h); ctx.restore();
+    });
+    if (++f < 400) requestAnimationFrame(draw); else ctx.clearRect(0, 0, c.width, c.height);
+  })();
+}
+
+render();
+</script>
+</body>
+</html>
