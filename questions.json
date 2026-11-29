@@ -1,0 +1,337 @@
+{
+  "version": 1,
+  "title": "Wer kennt Anna am besten?",
+  "intro": "Beantworte die Fragen rund ums Geburtstagskind. Drei Joker helfen dir dabei.",
+  "levels": [
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 1 (50 €)",
+        "answers": [
+          "Richtig",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 1 (50 €)",
+        "answers": [
+          "Falsch",
+          "Richtig",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 1
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 2 (100 €)",
+        "answers": [
+          "Falsch",
+          "Richtig",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 2 (100 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Richtig",
+          "Daneben"
+        ],
+        "correct": 2
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 3 (200 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Richtig",
+          "Daneben"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 3 (200 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Richtig"
+        ],
+        "correct": 3
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 4 (300 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Richtig"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 4 (300 €)",
+        "answers": [
+          "Richtig",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 0
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 5 (500 €)",
+        "answers": [
+          "Richtig",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 5 (500 €)",
+        "answers": [
+          "Falsch",
+          "Richtig",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 1
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 6 (1.000 €)",
+        "answers": [
+          "Falsch",
+          "Richtig",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 6 (1.000 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Richtig",
+          "Daneben"
+        ],
+        "correct": 2
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 7 (2.000 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Richtig",
+          "Daneben"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 7 (2.000 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Richtig"
+        ],
+        "correct": 3
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 8 (4.000 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Richtig"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 8 (4.000 €)",
+        "answers": [
+          "Richtig",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 0
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 9 (8.000 €)",
+        "answers": [
+          "Richtig",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 9 (8.000 €)",
+        "answers": [
+          "Falsch",
+          "Richtig",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 1
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 10 (16.000 €)",
+        "answers": [
+          "Falsch",
+          "Richtig",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 10 (16.000 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Richtig",
+          "Daneben"
+        ],
+        "correct": 2
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 11 (32.000 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Richtig",
+          "Daneben"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 11 (32.000 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Richtig"
+        ],
+        "correct": 3
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 12 (64.000 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Richtig"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 12 (64.000 €)",
+        "answers": [
+          "Richtig",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 0
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 13 (125.000 €)",
+        "answers": [
+          "Richtig",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 13 (125.000 €)",
+        "answers": [
+          "Falsch",
+          "Richtig",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 1
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 14 (500.000 €)",
+        "answers": [
+          "Falsch",
+          "Richtig",
+          "Ebenfalls falsch",
+          "Daneben"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 14 (500.000 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Richtig",
+          "Daneben"
+        ],
+        "correct": 2
+      }
+    ],
+    [
+      {
+        "q": "Platzhalter 1 für Stufe 15 (1.000.000 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Richtig",
+          "Daneben"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Platzhalter 2 für Stufe 15 (1.000.000 €)",
+        "answers": [
+          "Falsch",
+          "Auch falsch",
+          "Ebenfalls falsch",
+          "Richtig"
+        ],
+        "correct": 3
+      }
+    ]
+  ]
+}

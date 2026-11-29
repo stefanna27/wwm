@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quiz-Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF1FA; --panel: #FFFFFF; --ink: #0E1A47; --muted: #55608A; --line: #C3CAE6;
+    --gold: #B8860B; --accent: #2E4BB8; --ok: #1E9E5A; --err: #C8323C; --warn-bg: #FDF1E4;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #070C2C; --panel: #0F1A4D; --ink: #F2F4FF; --muted: #9AA6D8; --line: #2C3A80;
+      --gold: #F2C14E; --accent: #8EA4FF; --ok: #2DBE6C; --err: #FF6B74; --warn-bg: #3A2A12;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Barlow", system-ui, sans-serif; font-size: 1rem; line-height: 1.45; }
+  .hidden { display: none !important; }
+  .cond { font-family: "Barlow Condensed", system-ui, sans-serif; font-weight: 700; }
+  h1, h2 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; margin: 0; }
+  a { color: var(--accent); }
+
+  input, textarea, select, button { font: inherit; color: var(--ink); }
+  input[type=text], input[type=password], textarea, select {
+    width: 100%; padding: .5rem .65rem; background: var(--panel); border: 1.5px solid var(--line); border-radius: .5rem;
+  }
+  textarea { resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  button { cursor: pointer; background: var(--panel); border: 1.5px solid var(--line); border-radius: .5rem; padding: .45rem .9rem; font-weight: 600; }
+  button:hover { border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+  button.danger { color: var(--err); }
+  label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .3rem; }
+
+  header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: .75rem; padding: .8rem 1.25rem;
+    background: var(--panel); border-bottom: 1.5px solid var(--line); }
+  header h1 { font-size: 1.5rem; margin-right: auto; }
+  .status { font-size: .9rem; color: var(--muted); }
+  .status.dirty { color: var(--gold); font-weight: 600; }
+  .status.err { color: var(--err); font-weight: 600; }
+  .status.ok { color: var(--ok); font-weight: 600; }
+
+  /* Login */
+  .login { max-width: 34rem; margin: 3rem auto; background: var(--panel); border: 1.5px solid var(--line); border-radius: 1rem; padding: 1.75rem; }
+  .login h2 { font-size: 1.8rem; margin-bottom: .5rem; }
+  .login p { color: var(--muted); margin: 0 0 1.25rem; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-bottom: .9rem; }
+  .field { margin-bottom: .9rem; }
+  .check { display: flex; gap: .5rem; align-items: center; font-weight: 400; margin: .5rem 0 1.25rem; }
+  .check input { width: auto; }
+  .error { color: var(--err); font-weight: 600; min-height: 1.4rem; margin-top: .75rem; }
+  details { margin-top: 1.25rem; color: var(--muted); font-size: .92rem; }
+  details summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+  details ol { padding-left: 1.2rem; }
+
+  /* Editor */
+  .layout { display: grid; grid-template-columns: 15rem 1fr; min-height: calc(100vh - 3.6rem); }
+  aside { border-right: 1.5px solid var(--line); padding: 1rem .75rem; background: var(--panel); }
+  aside button { display: flex; justify-content: space-between; width: 100%; margin-bottom: .3rem; border-color: transparent; text-align: left; }
+  aside button.active { border-color: var(--accent); background: var(--bg); }
+  aside .lvl { font-family: "Barlow Condensed", sans-serif; font-size: 1.1rem; }
+  aside .lvl.safe { color: var(--gold); }
+  .badge { font-size: .8rem; font-weight: 700; min-width: 1.6rem; text-align: center; border-radius: 1rem; padding: .05rem .45rem; background: var(--bg); color: var(--muted); }
+  .badge.zero { background: var(--err); color: #fff; }
+  .badge.warn { background: var(--gold); color: #111; }
+  aside hr { border: 0; border-top: 1.5px solid var(--line); margin: .75rem 0; }
+
+  .pane { padding: 1.5rem 2rem 4rem; max-width: 52rem; }
+  .pane h2 { font-size: 2rem; }
+  .pane > p { color: var(--muted); margin: .25rem 0 1.5rem; }
+
+  .card { background: var(--panel); border: 1.5px solid var(--line); border-radius: .9rem; padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
+  .card.invalid { border-color: var(--gold); background: linear-gradient(var(--warn-bg), var(--warn-bg)) top / 100% 3px no-repeat, var(--panel); }
+  .cardHead { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+  .cardHead b { margin-right: auto; }
+  .cardHead select { width: auto; padding: .3rem .5rem; }
+  .ans { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .75rem 0; }
+  .ansRow { display: flex; align-items: center; gap: .5rem; }
+  .ansRow input[type=radio] { width: 1.2rem; height: 1.2rem; accent-color: var(--ok); flex: none; }
+  .ansRow .letter { font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: var(--gold); width: 1rem; }
+  .ansRow.correct input[type=text] { border-color: var(--ok); }
+  .hint { font-size: .85rem; color: var(--muted); margin-top: .35rem; }
+  .add { width: 100%; padding: .8rem; border-style: dashed; }
+
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { border-right: 0; border-bottom: 1.5px solid var(--line); display: flex; flex-wrap: wrap; gap: .3rem; }
+    aside button { width: auto; }
+    aside hr { display: none; }
+    .ans, .grid2 { grid-template-columns: 1fr; }
+    .pane { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Quiz-Editor</h1>
+  <span class="status" id="status"></span>
+  <span id="tools" class="hidden">
+    <button id="exportBtn">Export</button>
+    <button id="importBtn">Import</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <button id="reloadBtn">Neu laden</button>
+    <button class="primary" id="saveBtn" disabled>Speichern</button>
+  </span>
+  <a href="index.html">Zum Quiz</a>
+</header>
+
+<!-- Anmeldung mit GitHub-Token -->
+<section class="login" id="login">
+  <h2>Anmelden</h2>
+  <p>Zum Speichern brauchst du einen GitHub-Token mit Schreibrecht auf dieses Repository. Der Token bleibt in diesem Browser und wird nur an GitHub geschickt.</p>
+  <div class="grid2">
+    <div><label for="owner">GitHub-Benutzer</label><input type="text" id="owner" autocomplete="off"></div>
+    <div><label for="repo">Repository</label><input type="text" id="repo" autocomplete="off"></div>
+  </div>
+  <div class="grid2">
+    <div><label for="branch">Branch</label><input type="text" id="branch" value="main" autocomplete="off"></div>
+    <div><label for="path">Datei</label><input type="text" id="path" value="questions.json" autocomplete="off"></div>
+  </div>
+  <div class="field"><label for="token">Access-Token</label><input type="password" id="token" autocomplete="off" placeholder="github_pat_…"></div>
+  <label class="check"><input type="checkbox" id="remember"> Token für diese Browser-Sitzung merken</label>
+  <button class="primary" id="connectBtn">Verbinden</button>
+  <div class="error" id="loginError" role="alert"></div>
+  <details>
+    <summary>So erstellst du den Token</summary>
+    <ol>
+      <li>GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
+      <li>Repository access: <b>Only select repositories</b> → nur das Quiz-Repo auswählen.</li>
+      <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Sonst nichts.</li>
+      <li>Ablaufdatum kurz halten (z. B. bis nach dem Geburtstag).</li>
+      <li>Token niemals in eine Datei im Repo schreiben, nur hier eingeben.</li>
+    </ol>
+  </details>
+</section>
+
+<!-- Editor -->
+<div class="layout hidden" id="editor">
+  <aside id="sidebar"></aside>
+  <main class="pane" id="pane"></main>
+</div>
+
+<script>
+const LADDER = [50, 100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 500000, 1000000];
+const SAFE = [4, 9];
+const N = 15;
+const LETTERS = ["A", "B", "C", "D"];
+const $ = id => document.getElementById(id);
+const euro = v => v.toLocaleString("de-DE") + " €";
+
+let cfg = {};            // owner, repo, branch, path, token
+let data = null;         // { title, intro, levels: [[frage, …] × 15] }
+let sha = null;          // Version der Datei auf GitHub (für Konfliktschutz)
+let dirty = false;
+let sel = 0;             // -1 = Allgemein, 0–14 = Stufe
+
+/* ---------- Hilfen ---------- */
+const store = {          // sessionStorage nur, wenn verfügbar
+  get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch {} },
+  del(k) { try { sessionStorage.removeItem(k); } catch {} }
+};
+
+function setStatus(text, cls = "") {
+  $("status").textContent = text;
+  $("status").className = "status " + cls;
+}
+function setDirty(on) {
+  dirty = on;
+  $("saveBtn").disabled = !on;
+  if (on) setStatus("Ungespeicherte Änderungen", "dirty");
+}
+
+function emptyQuestion() { return { q: "", answers: ["", "", "", ""], correct: 0, telefon: "" }; }
+function isValid(q) { return q.q.trim() && q.answers.every(a => a.trim()); }
+
+function normalize(raw) {
+  const d = { title: String(raw?.title ?? "Geburtstagsquiz"), intro: String(raw?.intro ?? ""), levels: [] };
+  for (let i = 0; i < N; i++) {
+    const list = Array.isArray(raw?.levels?.[i]) ? raw.levels[i] : [];
+    d.levels.push(list.map(q => ({
+      q: String(q?.q ?? ""),
+      answers: [0, 1, 2, 3].map(k => String(q?.answers?.[k] ?? "")),
+      correct: [0, 1, 2, 3].includes(q?.correct) ? q.correct : 0,
+      telefon: String(q?.telefon ?? "")
+    })));
+  }
+  return d;
+}
+function serialize() {
+  return JSON.stringify({
+    version: 1,
+    title: data.title,
+    intro: data.intro,
+    levels: data.levels.map(list => list.map(q => {
+      const o = { q: q.q.trim(), answers: q.answers.map(a => a.trim()), correct: q.correct };
+      if (q.telefon.trim()) o.telefon = q.telefon.trim();
+      return o;
+    }))
+  }, null, 2) + "\n";
+}
+
+// Base64 mit UTF-8 (Umlaute!)
+function toBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function fromBase64(b64) {
+  const bin = atob(b64.replace(/\s/g, ""));
+  return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+}
+
+/* ---------- GitHub API ---------- */
+function contentsUrl() {
+  const p = cfg.path.split("/").map(encodeURIComponent).join("/");
+  return `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${p}`;
+}
+function gh(url, opts = {}) {
+  return fetch(url, {
+    ...opts,
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${cfg.token}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(opts.headers || {})
+    }
+  });
+}
+
+async function loadFromGitHub() {
+  const r = await gh(`${contentsUrl()}?ref=${encodeURIComponent(cfg.branch)}`);
+  if (r.status === 401) throw new Error("Token ungültig oder abgelaufen.");
+  if (r.status === 404) {
+    // Repo erreichbar? Dann existiert nur die Datei noch nicht.
+    const repo = await gh(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`);
+    if (!repo.ok) throw new Error("Repository nicht gefunden oder der Token hat keinen Zugriff darauf.");
+    sha = null;
+    return normalize({});
+  }
+  if (!r.ok) throw new Error(`GitHub-Fehler ${r.status}.`);
+  const file = await r.json();
+  sha = file.sha;
+  try { return normalize(JSON.parse(fromBase64(file.content))); }
+  catch { throw new Error(`${cfg.path} enthält kein gültiges JSON.`); }
+}
+
+async function save() {
+  const incomplete = data.levels.flat().filter(q => !isValid(q)).length;
+  const empty = data.levels.map((l, i) => l.some(isValid) ? null : i + 1).filter(Boolean);
+  const warnings = [];
+  if (incomplete) warnings.push(`${incomplete} unvollständige Frage(n) – diese werden im Quiz ignoriert.`);
+  if (empty.length) warnings.push(`Stufe ${empty.join(", ")} hat noch keine vollständige Frage – das Quiz lässt sich so nicht starten.`);
+  if (warnings.length && !confirm(warnings.join("\n") + "\n\nTrotzdem speichern?")) return;
+
+  $("saveBtn").disabled = true;
+  setStatus("Speichere …");
+  try {
+    const body = { message: "Quizfragen aktualisiert", content: toBase64(serialize()), branch: cfg.branch };
+    if (sha) body.sha = sha;
+    const r = await gh(contentsUrl(), { method: "PUT", body: JSON.stringify(body) });
+    if (r.status === 409 || r.status === 422) throw new Error("Die Datei wurde zwischenzeitlich geändert. Erst exportieren, dann neu laden.");
+    if (r.status === 401) throw new Error("Token ungültig oder abgelaufen.");
+    if (r.status === 403 || r.status === 404) throw new Error("Keine Schreibrechte. Token braucht „Contents: Read and write“.");
+    if (!r.ok) throw new Error(`GitHub-Fehler ${r.status}.`);
+    sha = (await r.json()).content.sha;
+    setDirty(false);
+    setStatus(`Gespeichert ${new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} · online in ca. 1–2 Min.`, "ok");
+  } catch (e) {
+    setDirty(true);
+    setStatus(e.message, "err");
+  }
+}
+
+/* ---------- Anmeldung ---------- */
+function prefill() {
+  // Auf GitHub Pages lassen sich Benutzer und Repo aus der Adresse ablesen
+  if (location.hostname.endsWith(".github.io")) {
+    const owner = location.hostname.split(".")[0];
+    const first = location.pathname.split("/")[1];
+    $("owner").value = owner;
+    $("repo").value = first && !first.endsWith(".html") ? first : `${owner}.github.io`;
+  }
+  const saved = store.get("quizEditorCfg");
+  if (saved) {
+    try {
+      const c = JSON.parse(saved);
+      ["owner", "repo", "branch", "path", "token"].forEach(k => { if (c[k]) $(k).value = c[k]; });
+      $("remember").checked = true;
+    } catch {}
+  }
+}
+
+async function connect() {
+  cfg = {
+    owner: $("owner").value.trim(), repo: $("repo").value.trim(),
+    branch: $("branch").value.trim() || "main", path: $("path").value.trim() || "questions.json",
+    token: $("token").value.trim()
+  };
+  $("loginError").textContent = "";
+  if (!cfg.owner || !cfg.repo || !cfg.token) {
+    $("loginError").textContent = "Bitte Benutzer, Repository und Token ausfüllen.";
+    return;
+  }
+  $("connectBtn").disabled = true;
+  try {
+    data = await loadFromGitHub();
+    if ($("remember").checked) store.set("quizEditorCfg", JSON.stringify(cfg));
+    else store.del("quizEditorCfg");
+    $("token").value = "";
+    $("login").classList.add("hidden");
+    $("editor").classList.remove("hidden");
+    $("tools").classList.remove("hidden");
+    setDirty(false);
+    setStatus(sha ? `${cfg.repo}/${cfg.path} geladen` : `${cfg.path} existiert noch nicht – wird beim Speichern angelegt`, sha ? "" : "dirty");
+    sel = 0;
+    renderAll();
+  } catch (e) {
+    $("loginError").textContent = e.message;
+  } finally {
+    $("connectBtn").disabled = false;
+  }
+}
+
+/* ---------- Darstellung ---------- */
+function renderAll() { renderSidebar(); renderPane(); }
+
+function renderSidebar() {
+  const sb = $("sidebar");
+  sb.innerHTML = "";
+  const general = document.createElement("button");
+  general.innerHTML = "<span>Allgemein</span>";
+  general.className = sel === -1 ? "active" : "";
+  general.onclick = () => { sel = -1; renderAll(); };
+  sb.appendChild(general);
+  sb.appendChild(document.createElement("hr"));
+
+  data.levels.forEach((list, i) => {
+    const b = document.createElement("button");
+    b.className = sel === i ? "active" : "";
+    const valid = list.filter(isValid).length;
+    const badgeCls = valid === 0 ? "zero" : valid < list.length ? "warn" : "";
+    b.innerHTML = `<span class="lvl ${SAFE.includes(i) ? "safe" : ""}">${i + 1} · ${euro(LADDER[i])}</span><span class="badge ${badgeCls}">${list.length}</span>`;
+    b.title = valid < list.length ? `${list.length - valid} unvollständig` : "";
+    b.onclick = () => { sel = i; renderAll(); };
+    sb.appendChild(b);
+  });
+}
+
+function renderPane() {
+  const pane = $("pane");
+  pane.innerHTML = "";
+  pane.scrollTop = 0;
+
+  if (sel === -1) {
+    pane.innerHTML = `<h2>Allgemein</h2><p>Titel und Einleitung für den Startbildschirm.</p>
+      <div class="card">
+        <div class="field"><label for="gTitle">Titel</label><input type="text" id="gTitle"></div>
+        <div class="field"><label for="gIntro">Einleitung</label><textarea id="gIntro" rows="3"></textarea></div>
+      </div>`;
+    $("gTitle").value = data.title;
+    $("gIntro").value = data.intro;
+    $("gTitle").oninput = e => { data.title = e.target.value; setDirty(true); };
+    $("gIntro").oninput = e => { data.intro = e.target.value; setDirty(true); };
+    return;
+  }
+
+  const list = data.levels[sel];
+  const head = document.createElement("div");
+  head.innerHTML = `<h2>Stufe ${sel + 1} · ${euro(LADDER[sel])}${SAFE.includes(sel) ? " (Sicherheitsstufe)" : ""}</h2>
+    <p>${list.length} Frage(n). Pro Spiel wird per Seed eine davon gezogen. Richtige Antwort per Radio-Button markieren.</p>`;
+  pane.appendChild(head);
+
+  list.forEach((q, idx) => pane.appendChild(questionCard(q, idx)));
+
+  const add = document.createElement("button");
+  add.className = "add";
+  add.textContent = "+ Frage hinzufügen";
+  add.onclick = () => {
+    list.push(emptyQuestion());
+    setDirty(true);
+    renderAll();
+    const cards = pane.querySelectorAll(".card");
+    cards[cards.length - 1]?.querySelector("textarea")?.focus();
+  };
+  pane.appendChild(add);
+}
+
+function questionCard(q, idx) {
+  const card = document.createElement("div");
+  card.className = "card" + (isValid(q) ? "" : " invalid");
+  card.innerHTML = `
+    <div class="cardHead">
+      <b>Frage ${idx + 1}</b>
+      <label style="margin:0;font-weight:400">Stufe <select class="move"></select></label>
+      <button class="danger del">Löschen</button>
+    </div>
+    <textarea class="qtext" rows="2" placeholder="Fragetext"></textarea>
+    <div class="ans"></div>
+    <input type="text" class="tel" placeholder="Telefonjoker-Text (optional, sonst automatisch)">
+    <div class="hint">Leer gelassen erzeugt der Telefonjoker einen Tipp, der zu 80 % stimmt.</div>`;
+
+  const refreshValidity = () => {
+    card.classList.toggle("invalid", !isValid(q));
+    renderSidebar();
+  };
+
+  const qtext = card.querySelector(".qtext");
+  qtext.value = q.q;
+  qtext.oninput = () => { q.q = qtext.value; setDirty(true); refreshValidity(); };
+
+  const ans = card.querySelector(".ans");
+  const radioName = `c-${sel}-${idx}-${Math.random().toString(36).slice(2, 6)}`;
+  q.answers.forEach((a, i) => {
+    const row = document.createElement("div");
+    row.className = "ansRow" + (q.correct === i ? " correct" : "");
+    row.innerHTML = `<input type="radio" name="${radioName}" aria-label="Antwort ${LETTERS[i]} ist richtig">
+      <span class="letter">${LETTERS[i]}</span><input type="text" placeholder="Antwort ${LETTERS[i]}">`;
+    const [radio, text] = row.querySelectorAll("input");
+    radio.checked = q.correct === i;
+    radio.onchange = () => {
+      q.correct = i; setDirty(true);
+      ans.querySelectorAll(".ansRow").forEach((r, k) => r.classList.toggle("correct", k === i));
+    };
+    text.value = a;
+    text.oninput = () => { q.answers[i] = text.value; setDirty(true); refreshValidity(); };
+    ans.appendChild(row);
+  });
+
+  const tel = card.querySelector(".tel");
+  tel.value = q.telefon;
+  tel.oninput = () => { q.telefon = tel.value; setDirty(true); };
+
+  const move = card.querySelector(".move");
+  LADDER.forEach((v, i) => {
+    const o = document.createElement("option");
+    o.value = i; o.textContent = `${i + 1} · ${euro(v)}`;
+    o.selected = i === sel;
+    move.appendChild(o);
+  });
+  move.onchange = () => {
+    const target = +move.value;
+    data.levels[sel].splice(idx, 1);
+    data.levels[target].push(q);
+    setDirty(true);
+    renderAll();
+  };
+
+  card.querySelector(".del").onclick = () => {
+    if ((q.q || q.answers.some(Boolean)) && !confirm("Diese Frage wirklich löschen?")) return;
+    data.levels[sel].splice(idx, 1);
+    setDirty(true);
+    renderAll();
+  };
+  return card;
+}
+
+/* ---------- Export / Import / Neu laden ---------- */
+$("exportBtn").onclick = () => {
+  const blob = new Blob([serialize()], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "questions.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").onchange = async e => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  try {
+    const imported = normalize(JSON.parse(await file.text()));
+    if (!confirm("Alle aktuellen Fragen im Editor durch die Datei ersetzen? (Erst nach „Speichern“ online.)")) return;
+    data = imported;
+    setDirty(true);
+    renderAll();
+  } catch {
+    setStatus("Import fehlgeschlagen: kein gültiges JSON.", "err");
+  }
+};
+$("reloadBtn").onclick = async () => {
+  if (dirty && !confirm("Ungespeicherte Änderungen verwerfen und neu von GitHub laden?")) return;
+  try {
+    data = await loadFromGitHub();
+    setDirty(false);
+    setStatus("Neu geladen");
+    renderAll();
+  } catch (e) { setStatus(e.message, "err"); }
+};
+
+$("saveBtn").onclick = save;
+$("connectBtn").onclick = connect;
+$("token").addEventListener("keydown", e => { if (e.key === "Enter") connect(); });
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s" && data) { e.preventDefault(); if (dirty) save(); }
+});
+window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+prefill();
+</script>
+</body>
+</html>
