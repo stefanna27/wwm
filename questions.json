@@ -1,336 +1,1386 @@
 {
   "version": 1,
-  "title": "Wer kennt Anna am besten?",
-  "intro": "Beantworte die Fragen rund ums Geburtstagskind. Drei Joker helfen dir dabei.",
+  "title": "Das große Geburtstagsquiz",
+  "intro": "15 Fragen, drei Joker – wer schafft die Million?",
   "levels": [
     [
       {
-        "q": "Platzhalter 1 für Stufe 1 (50 €)",
+        "q": "In welchem Bundesland liegt die Stadt Schleswig?",
         "answers": [
-          "Richtig",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Daneben"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "Platzhalter 2 für Stufe 1 (50 €)",
-        "answers": [
-          "Falsch",
-          "Richtig",
-          "Ebenfalls falsch",
-          "Daneben"
-        ],
-        "correct": 1
-      }
-    ],
-    [
-      {
-        "q": "Platzhalter 1 für Stufe 2 (100 €)",
-        "answers": [
-          "Falsch",
-          "Richtig",
-          "Ebenfalls falsch",
-          "Daneben"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "Platzhalter 2 für Stufe 2 (100 €)",
-        "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Richtig",
-          "Daneben"
-        ],
-        "correct": 2
-      }
-    ],
-    [
-      {
-        "q": "Platzhalter 1 für Stufe 3 (200 €)",
-        "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Richtig",
-          "Daneben"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "Platzhalter 2 für Stufe 3 (200 €)",
-        "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Richtig"
-        ],
-        "correct": 3
-      }
-    ],
-    [
-      {
-        "q": "Platzhalter 1 für Stufe 4 (300 €)",
-        "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Richtig"
+          "Mecklenburg-Vorpommern",
+          "Hamburg",
+          "Niedersachsen",
+          "Schleswig-Holstein"
         ],
         "correct": 3
       },
       {
-        "q": "Platzhalter 2 für Stufe 4 (300 €)",
+        "q": "Welcher Autokonzern hat seinen Hauptsitz in Wolfsburg?",
         "answers": [
-          "Richtig",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Daneben"
-        ],
-        "correct": 0
-      }
-    ],
-    [
-      {
-        "q": "Platzhalter 1 für Stufe 5 (500 €)",
-        "answers": [
-          "Richtig",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Daneben"
-        ],
-        "correct": 0
-      },
-      {
-        "q": "Platzhalter 2 für Stufe 5 (500 €)",
-        "answers": [
-          "Falsch",
-          "Richtig",
-          "Ebenfalls falsch",
-          "Daneben"
-        ],
-        "correct": 1
-      }
-    ],
-    [
-      {
-        "q": "Platzhalter 1 für Stufe 6 (1.000 €)",
-        "answers": [
-          "Falsch",
-          "Richtig",
-          "Ebenfalls falsch",
-          "Daneben"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "Platzhalter 2 für Stufe 6 (1.000 €)",
-        "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Richtig",
-          "Daneben"
-        ],
-        "correct": 2
-      }
-    ],
-    [
-      {
-        "q": "Platzhalter 1 für Stufe 7 (2.000 €)",
-        "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Richtig",
-          "Daneben"
-        ],
-        "correct": 2
-      },
-      {
-        "q": "Platzhalter 2 für Stufe 7 (2.000 €)",
-        "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Richtig"
-        ],
-        "correct": 3
-      }
-    ],
-    [
-      {
-        "q": "Platzhalter 1 für Stufe 8 (4.000 €)",
-        "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Richtig"
+          "Opel",
+          "Mercedes-Benz",
+          "BMW",
+          "Volkswagen"
         ],
         "correct": 3
       },
       {
-        "q": "Platzhalter 2 für Stufe 8 (4.000 €)",
+        "q": "In welchem Bundesland liegt Helmstedt?",
         "answers": [
-          "Richtig",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Daneben"
+          "Thüringen",
+          "Sachsen-Anhalt",
+          "Brandenburg",
+          "Niedersachsen"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Wofür ist Obertauern vor allem bekannt?",
+        "answers": [
+          "Bergbau",
+          "Thermalbäder",
+          "Skifahren",
+          "Weinbau"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "In welchem Meer liegt Sylt?",
+        "answers": [
+          "Atlantik",
+          "Nordsee",
+          "Ostsee",
+          "Bodensee"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "In welchem Gesetzbuch stehen die meisten Straftaten in Deutschland?",
+        "answers": [
+          "Handelsgesetzbuch (HGB)",
+          "Bürgerliches Gesetzbuch (BGB)",
+          "Strafgesetzbuch (StGB)",
+          "Sozialgesetzbuch (SGB)"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wie nennt man es, wenn der Ball mit dem ersten Schlag im Loch landet?",
+        "answers": [
+          "Bogey",
+          "Strike",
+          "Birdie",
+          "Hole-in-One"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Welcher Verein ist Rekordmeister der Bundesliga?",
+        "answers": [
+          "Borussia Mönchengladbach",
+          "FC Bayern München",
+          "Borussia Dortmund",
+          "Hamburger SV"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Beispiel: Wie heißt die Mutter des Geburtstagskindes mit Vornamen?",
+        "answers": [
+          "Petra",
+          "Sabine",
+          "Monika",
+          "Andrea"
         ],
         "correct": 0
       }
     ],
     [
       {
-        "q": "Platzhalter 1 für Stufe 9 (8.000 €)",
+        "q": "An welchem Gewässer liegt Schleswig?",
         "answers": [
-          "Richtig",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Daneben"
+          "Schlei",
+          "Weser",
+          "Trave",
+          "Elbe"
         ],
         "correct": 0
       },
       {
-        "q": "Platzhalter 2 für Stufe 9 (8.000 €)",
+        "q": "In welchem Bundesland liegt Wolfsburg?",
         "answers": [
-          "Falsch",
-          "Richtig",
-          "Ebenfalls falsch",
-          "Daneben"
+          "Niedersachsen",
+          "Sachsen-Anhalt",
+          "Nordrhein-Westfalen",
+          "Hessen"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Wofür war Helmstedt bis 1990 bundesweit bekannt?",
+        "answers": [
+          "Sitz der Bundesregierung",
+          "Größter Grenzübergang an der innerdeutschen Grenze",
+          "Größter Binnenhafen Deutschlands",
+          "Größtes Autowerk der Welt"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "In welchem Land liegt Obertauern?",
+        "answers": [
+          "Österreich",
+          "Schweiz",
+          "Deutschland",
+          "Italien"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Wie kommt man mit dem Auto vom deutschen Festland nach Sylt?",
+        "answers": [
+          "Gar nicht, Sylt ist autofrei",
+          "Mit dem Autozug über den Hindenburgdamm",
+          "Durch einen Tunnel",
+          "Über eine Autobahnbrücke"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Ab welchem Alter ist man in Deutschland strafmündig?",
+        "answers": [
+          "12 Jahre",
+          "14 Jahre",
+          "16 Jahre",
+          "18 Jahre"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Mit welchem Schläger wird auf dem Grün eingelocht?",
+        "answers": [
+          "Driver",
+          "Putter",
+          "Holz 3",
+          "Wedge"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Wie viele Vereine spielen in der Bundesliga?",
+        "answers": [
+          "16",
+          "18",
+          "20",
+          "22"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Beispiel: In welcher Stadt wurde das Geburtstagskind geboren?",
+        "answers": [
+          "Kiel",
+          "Hamburg",
+          "Hannover",
+          "Bremen"
+        ],
+        "correct": 0
+      }
+    ],
+    [
+      {
+        "q": "Welches Schloss in Schleswig beherbergt heute die Landesmuseen?",
+        "answers": [
+          "Schloss Gottorf",
+          "Schloss Glücksburg",
+          "Schloss Plön",
+          "Schloss Eutin"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Wie heißt der Fußball-Bundesligist aus Wolfsburg?",
+        "answers": [
+          "VfL Wolfsburg",
+          "VfB Wolfsburg",
+          "FC Wolfsburg",
+          "SV Wolfsburg"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Welche Autobahn führt an Helmstedt vorbei?",
+        "answers": [
+          "A2",
+          "A7",
+          "A39",
+          "A9"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "In welchem Bundesland liegt Obertauern?",
+        "answers": [
+          "Kärnten",
+          "Steiermark",
+          "Salzburg",
+          "Tirol"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wie heißt der größte Ort auf Sylt?",
+        "answers": [
+          "Westerland",
+          "Wyk",
+          "Norddorf",
+          "Husum"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Was bedeutet der Grundsatz „in dubio pro reo“?",
+        "answers": [
+          "Keine Strafe ohne Gesetz",
+          "Im Zweifel für das Opfer",
+          "Im Zweifel für den Angeklagten",
+          "Gleiches Recht für alle"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Aus wie vielen Löchern besteht eine reguläre Golfrunde?",
+        "answers": [
+          "9",
+          "12",
+          "18",
+          "24"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wie heißt die Trophäe für den Deutschen Meister?",
+        "answers": [
+          "Goldener Ball",
+          "Meisterschale",
+          "Meisterpokal",
+          "Viktoria"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Beispiel: Wie viele Geschwister hat das Geburtstagskind?",
+        "answers": [
+          "Keine",
+          "Eins",
+          "Zwei",
+          "Drei"
         ],
         "correct": 1
       }
     ],
     [
       {
-        "q": "Platzhalter 1 für Stufe 10 (16.000 €)",
+        "q": "Welche berühmte Wikingersiedlung lag bei Schleswig am Haddebyer Noor?",
         "answers": [
-          "Falsch",
-          "Richtig",
-          "Ebenfalls falsch",
-          "Daneben"
+          "Ribe",
+          "Jelling",
+          "Haithabu",
+          "Birka"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wie heißt die Erlebniswelt neben dem VW-Werk, die im Jahr 2000 eröffnet wurde?",
+        "answers": [
+          "Motorworld",
+          "Carland",
+          "Autowelt",
+          "Autostadt"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Welcher Rohstoff wurde rund um Helmstedt lange im Tagebau abgebaut?",
+        "answers": [
+          "Braunkohle",
+          "Steinkohle",
+          "Kupfer",
+          "Gold"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Welche weltberühmte Band drehte 1965 Szenen in Obertauern?",
+        "answers": [
+          "The Rolling Stones",
+          "The Beatles",
+          "The Beach Boys",
+          "The Who"
         ],
         "correct": 1
       },
       {
-        "q": "Platzhalter 2 für Stufe 10 (16.000 €)",
+        "q": "Welche Gemeinde auf Sylt ist die nördlichste Deutschlands?",
         "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Richtig",
-          "Daneben"
+          "Kampen",
+          "List",
+          "Hörnum",
+          "Rantum"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Wie heißt die Verteidigung gegen einen gegenwärtigen, rechtswidrigen Angriff?",
+        "answers": [
+          "Notwehr",
+          "Selbstjustiz",
+          "Festnahmerecht",
+          "Notstand"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Wie heißt ein Ergebnis von einem Schlag unter Par?",
+        "answers": [
+          "Par",
+          "Bogey",
+          "Eagle",
+          "Birdie"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Welcher Tabellenplatz muss am Saisonende in die Relegation?",
+        "answers": [
+          "Platz 15",
+          "Platz 16",
+          "Platz 17",
+          "Platz 18"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Beispiel: Wie hieß das erste Haustier der Familie?",
+        "answers": [
+          "Bello",
+          "Mimi",
+          "Rex",
+          "Flocke"
         ],
         "correct": 2
       }
     ],
     [
       {
-        "q": "Platzhalter 1 für Stufe 11 (32.000 €)",
+        "q": "Von welchem Kreis ist Schleswig die Kreisstadt?",
         "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Richtig",
-          "Daneben"
+          "Nordfriesland",
+          "Dithmarschen",
+          "Rendsburg-Eckernförde",
+          "Schleswig-Flensburg"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Welcher Kanal führt direkt am VW-Werk vorbei?",
+        "answers": [
+          "Nord-Ostsee-Kanal",
+          "Dortmund-Ems-Kanal",
+          "Mittellandkanal",
+          "Elbe-Seitenkanal"
         ],
         "correct": 2
       },
       {
-        "q": "Platzhalter 2 für Stufe 11 (32.000 €)",
+        "q": "Welcher Höhenzug liegt zwischen Braunschweig und Helmstedt?",
         "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Richtig"
+          "Deister",
+          "Elm",
+          "Solling",
+          "Ith"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "In welcher Gebirgsgruppe liegt Obertauern?",
+        "answers": [
+          "Dachsteingebirge",
+          "Radstädter Tauern",
+          "Karwendel",
+          "Zillertaler Alpen"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Welche Fischbude aus List wurde zu einer bundesweiten Restaurantkette?",
+        "answers": [
+          "Kutter Kalle",
+          "Nordsee",
+          "Fischers Fritz",
+          "Gosch"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Was macht aus einem Diebstahl einen Raub?",
+        "answers": [
+          "Gewalt oder Drohung gegen eine Person",
+          "Die Tat geschieht nachts",
+          "Ein Beutewert über 1.000 Euro",
+          "Mehrere Täter sind beteiligt"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Was ruft man, um andere vor einem fliegenden Golfball zu warnen?",
+        "answers": [
+          "Fore!",
+          "Mayday!",
+          "Timber!",
+          "Bingo!"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "In welcher Saison startete die Bundesliga?",
+        "answers": [
+          "1949/50",
+          "1963/64",
+          "1970/71",
+          "1990/91"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Beispiel: Was kommt bei Familienfesten am liebsten auf den Tisch?",
+        "answers": [
+          "Grünkohl",
+          "Rouladen",
+          "Raclette",
+          "Spargel"
         ],
         "correct": 3
       }
     ],
     [
       {
-        "q": "Platzhalter 1 für Stufe 12 (64.000 €)",
+        "q": "Wie viele Einwohner hat Schleswig ungefähr?",
         "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Richtig"
+          "ca. 12.000",
+          "ca. 25.000",
+          "ca. 48.000",
+          "ca. 80.000"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "In welchem Jahr wurde der VfL Wolfsburg Deutscher Meister?",
+        "answers": [
+          "2004",
+          "2009",
+          "2012",
+          "2015"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "In welchem Städtebund war Helmstedt im Mittelalter Mitglied?",
+        "answers": [
+          "Hanse",
+          "Lausitzer Sechsstädtebund",
+          "Schwäbischer Städtebund",
+          "Rheinischer Städtebund"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Auf welcher Höhe liegt der Ort Obertauern ungefähr?",
+        "answers": [
+          "ca. 900 m",
+          "ca. 1.300 m",
+          "ca. 1.740 m",
+          "ca. 2.400 m"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Welches Dorf auf Sylt ist für seine alten Kapitänshäuser bekannt?",
+        "answers": [
+          "Hörnum",
+          "Rantum",
+          "List",
+          "Keitum"
         ],
         "correct": 3
       },
       {
-        "q": "Platzhalter 2 für Stufe 12 (64.000 €)",
+        "q": "Wann verjährt Mord in Deutschland?",
         "answers": [
-          "Richtig",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Daneben"
+          "Nach 20 Jahren",
+          "Nach 30 Jahren",
+          "Nach 50 Jahren",
+          "Nie"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Welcher Ort gilt als „Home of Golf“?",
+        "answers": [
+          "Augusta",
+          "St Andrews",
+          "Wentworth",
+          "Pebble Beach"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Welcher Verein wurde als erster ungeschlagen Deutscher Meister?",
+        "answers": [
+          "VfB Stuttgart",
+          "Borussia Dortmund",
+          "FC Bayern München",
+          "Bayer 04 Leverkusen"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Beispiel: Wohin fuhr die Familie früher am häufigsten in den Urlaub?",
+        "answers": [
+          "Sylt",
+          "Gardasee",
+          "Obertauern",
+          "Mallorca"
         ],
         "correct": 0
       }
     ],
     [
       {
-        "q": "Platzhalter 1 für Stufe 13 (125.000 €)",
+        "q": "Wie heißt die alte Fischersiedlung in Schleswig, deren Häuser rund um einen Friedhof stehen?",
         "answers": [
-          "Richtig",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Daneben"
+          "Lollfuß",
+          "Friedrichsberg",
+          "Holm",
+          "Schleimünde"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wonach ist die Stadt Wolfsburg benannt?",
+        "answers": [
+          "Nach einem Wolfsrudel in der Gegend",
+          "Nach dem Schloss Wolfsburg",
+          "Nach ihrem ersten Bürgermeister",
+          "Nach dem Wolf im VW-Logo"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Wie lautete der Codename des alliierten Kontrollpunkts Helmstedt?",
+        "answers": [
+          "Checkpoint Alpha",
+          "Checkpoint Bravo",
+          "Checkpoint Charlie",
+          "Checkpoint Delta"
         ],
         "correct": 0
       },
       {
-        "q": "Platzhalter 2 für Stufe 13 (125.000 €)",
+        "q": "Wie heißt die bekannte Skirunde rund um Obertauern?",
         "answers": [
-          "Falsch",
-          "Richtig",
-          "Ebenfalls falsch",
-          "Daneben"
-        ],
-        "correct": 1
-      }
-    ],
-    [
-      {
-        "q": "Platzhalter 1 für Stufe 14 (500.000 €)",
-        "answers": [
-          "Falsch",
-          "Richtig",
-          "Ebenfalls falsch",
-          "Daneben"
-        ],
-        "correct": 1
-      },
-      {
-        "q": "Platzhalter 2 für Stufe 14 (500.000 €)",
-        "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Richtig",
-          "Daneben"
-        ],
-        "correct": 2
-      }
-    ],
-    [
-      {
-        "q": "Platzhalter 1 für Stufe 15 (1.000.000 €)",
-        "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Richtig",
-          "Daneben"
+          "Skisafari",
+          "Sellaronda",
+          "Tauernrunde",
+          "Gipfelrunde"
         ],
         "correct": 2
       },
       {
-        "q": "Platzhalter 2 für Stufe 15 (1.000.000 €)",
+        "q": "Wie heißt die Nordspitze von Sylt und damit der nördlichste Punkt Deutschlands?",
         "answers": [
-          "Falsch",
-          "Auch falsch",
-          "Ebenfalls falsch",
-          "Richtig"
+          "Odde",
+          "Nordkap",
+          "Kliffende",
+          "Ellenbogen"
         ],
         "correct": 3
+      },
+      {
+        "q": "Wer eine gefundene Geldbörse einfach behält, begeht welche Straftat?",
+        "answers": [
+          "Hehlerei",
+          "Diebstahl",
+          "Unterschlagung",
+          "Betrug"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Was erhält der Sieger des US Masters traditionell?",
+        "answers": [
+          "Einen goldenen Putter",
+          "Eine Kristallkugel",
+          "Ein rotes Jackett",
+          "Ein grünes Jackett"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Wer ist Rekordtorschütze der Bundesliga?",
+        "answers": [
+          "Robert Lewandowski",
+          "Klaus Fischer",
+          "Gerd Müller",
+          "Jupp Heynckes"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Beispiel: Welchen Beruf hat der Vater des Geburtstagskindes?",
+        "answers": [
+          "Polizist",
+          "Lehrer",
+          "Ingenieur",
+          "Koch"
+        ],
+        "correct": 2
+      }
+    ],
+    [
+      {
+        "q": "Welches Gericht hat seinen Sitz in Schleswig?",
+        "answers": [
+          "Bundesarbeitsgericht",
+          "Bundesgerichtshof",
+          "Schleswig-Holsteinisches Oberlandesgericht",
+          "Bundesverwaltungsgericht"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wie hieß Wolfsburg bei der Gründung 1938?",
+        "answers": [
+          "Volkswagenstadt Heßlingen",
+          "Neu-Fallersleben",
+          "Stadt des KdF-Wagens bei Fallersleben",
+          "Autostadt an der Aller"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Was sind die Lübbensteine bei Helmstedt?",
+        "answers": [
+          "Gedenksteine für die Grenzöffnung",
+          "Meilensteine einer Römerstraße",
+          "Reste einer mittelalterlichen Stadtmauer",
+          "Großsteingräber aus der Jungsteinzeit"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Für welchen Film drehten die Beatles 1965 in Obertauern?",
+        "answers": [
+          "Yellow Submarine",
+          "Magical Mystery Tour",
+          "Help!",
+          "A Hard Day's Night"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "In welchem Ort liegt das Rote Kliff?",
+        "answers": [
+          "Westerland",
+          "Kampen",
+          "Morsum",
+          "Hörnum"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Was unterscheidet Mord rechtlich von Totschlag?",
+        "answers": [
+          "Dass eine Waffe benutzt wurde",
+          "Mordmerkmale wie Heimtücke oder Habgier",
+          "Dass die Tat vorher geplant war",
+          "Dass das Opfer minderjährig war"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Wie viele Schläger darf man während einer Runde höchstens dabeihaben?",
+        "answers": [
+          "10",
+          "12",
+          "14",
+          "18"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wer wurde 1964 erster Bundesliga-Meister?",
+        "answers": [
+          "Hamburger SV",
+          "TSV 1860 München",
+          "Borussia Dortmund",
+          "1. FC Köln"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Beispiel: Wie lautet der Spitzname des Geburtstagskindes in der Familie?",
+        "answers": [
+          "Krümel",
+          "Hase",
+          "Spatz",
+          "Maus"
+        ],
+        "correct": 1
+      }
+    ],
+    [
+      {
+        "q": "Nach welchem Krieg musste Dänemark 1864 das Herzogtum Schleswig abtreten?",
+        "answers": [
+          "Deutsch-Dänischer Krieg",
+          "Siebenjähriger Krieg",
+          "Deutscher Krieg",
+          "Deutsch-Französischer Krieg"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Ein im heutigen Wolfsburger Stadtteil Fallersleben geborener Dichter schrieb welchen berühmten Text?",
+        "answers": [
+          "Das Lied der Deutschen",
+          "Die Wacht am Rhein",
+          "Die Lorelei",
+          "Der gute Kamerad"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "In welchem Ort direkt hinter der früheren Grenze liegt heute die Gedenkstätte Deutsche Teilung?",
+        "answers": [
+          "Geisa",
+          "Mödlareuth",
+          "Marienborn",
+          "Duderstadt"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Welche Piste in Obertauern gilt als eine der steilsten Europas?",
+        "answers": [
+          "Harakiri",
+          "Gamsleiten 2",
+          "Streif",
+          "Mausefalle"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Welche Straße in Kampen ist als „Whiskymeile“ bekannt?",
+        "answers": [
+          "Friedrichstraße",
+          "Strönwai",
+          "Kurpromenade",
+          "Keitumer Landstraße"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Welche dieser Taten wird grundsätzlich nur auf Strafantrag verfolgt?",
+        "answers": [
+          "Raub",
+          "Brandstiftung",
+          "Hausfriedensbruch",
+          "Totschlag"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wer tritt beim Ryder Cup gegeneinander an?",
+        "answers": [
+          "USA gegen den Rest der Welt",
+          "Großbritannien gegen Irland",
+          "USA gegen Europa",
+          "Europa gegen Asien"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Welcher Verein wurde als Aufsteiger direkt Deutscher Meister?",
+        "answers": [
+          "VfL Wolfsburg",
+          "VfB Stuttgart",
+          "1. FC Kaiserslautern",
+          "Werder Bremen"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Beispiel: Welches Auto fuhr die Familie, als das Geburtstagskind klein war?",
+        "answers": [
+          "VW Passat",
+          "Opel Kadett",
+          "Ford Fiesta",
+          "Mercedes 190"
+        ],
+        "correct": 0
+      }
+    ],
+    [
+      {
+        "q": "Haithabu ist seit 2018 gemeinsam mit welchem Grenzwall UNESCO-Welterbe?",
+        "answers": [
+          "Limes",
+          "Danewerk",
+          "Hadrianswall",
+          "Ochsenweg"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Welcher Trainer führte den VfL Wolfsburg 2009 zur Meisterschaft?",
+        "answers": [
+          "Felix Magath",
+          "Dieter Hecking",
+          "Armin Veh",
+          "Klaus Augenthaler"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Wie heißt das Renaissance-Hauptgebäude der ehemaligen Universität Helmstedt?",
+        "answers": [
+          "Paulinum",
+          "Augusteum",
+          "Juleum",
+          "Collegium Carolinum"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Welche Bundesstraße führt über den Radstädter Tauernpass mitten durch Obertauern?",
+        "answers": [
+          "Felbertauern Straße (B 108)",
+          "Katschberg Straße (B 99)",
+          "Brenner Straße (B 182)",
+          "Großglockner Hochalpenstraße"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Wie heißt die höchste natürliche Erhebung Sylts?",
+        "answers": [
+          "Sylter Berg",
+          "Uwe-Düne",
+          "Lister Wanderdüne",
+          "Morsum-Kliff"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Was gilt, wenn jemand freiwillig vom Versuch einer Straftat zurücktritt?",
+        "answers": [
+          "Er muss nur Schadensersatz leisten",
+          "Er wird trotzdem voll bestraft",
+          "Er wird nicht wegen Versuchs bestraft",
+          "Er bekommt die halbe Strafe"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wie viele Schläge unter Par ist ein Albatros?",
+        "answers": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wie viele Tore erzielte Robert Lewandowski in seiner Rekordsaison 2020/21?",
+        "answers": [
+          "36",
+          "40",
+          "41",
+          "45"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Beispiel: Wie heißt die Straße, in der das Geburtstagskind aufgewachsen ist?",
+        "answers": [
+          "Lindenweg",
+          "Birkenallee",
+          "Am Mühlenteich",
+          "Schulstraße"
+        ],
+        "correct": 3
+      }
+    ],
+    [
+      {
+        "q": "Welcher geschnitzte Flügelaltar von Hans Brüggemann steht im Schleswiger Dom?",
+        "answers": [
+          "Kefermarkter Altar",
+          "Isenheimer Altar",
+          "Bordesholmer Altar",
+          "Genter Altar"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wer entwarf das Wolfsburger Science Center phaeno?",
+        "answers": [
+          "Zaha Hadid",
+          "Frank Gehry",
+          "Daniel Libeskind",
+          "Norman Foster"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Welcher Herzog gründete 1576 die Universität Helmstedt?",
+        "answers": [
+          "August der Jüngere",
+          "Julius von Braunschweig-Wolfenbüttel",
+          "Heinrich der Löwe",
+          "Ernst August von Hannover"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "In welche Richtung kann man die Tauernrunde fahren?",
+        "answers": [
+          "Nur gegen den Uhrzeigersinn",
+          "Nur mit Skiführer",
+          "Nur im Uhrzeigersinn",
+          "In beide Richtungen"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "In welchem Jahr wurde der Hindenburgdamm eröffnet?",
+        "answers": [
+          "1899",
+          "1927",
+          "1952",
+          "1971"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Ab welcher Mindeststrafe gilt eine Tat als Verbrechen?",
+        "answers": [
+          "Geldstrafe",
+          "Sechs Monate Freiheitsstrafe",
+          "Ein Jahr Freiheitsstrafe",
+          "Fünf Jahre Freiheitsstrafe"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wer hält mit 18 Titeln den Rekord an Major-Siegen bei den Herren?",
+        "answers": [
+          "Arnold Palmer",
+          "Gary Player",
+          "Tiger Woods",
+          "Jack Nicklaus"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Mit welchem Ergebnis gewann Gladbach 1978 gegen Dortmund – bis heute der höchste Bundesliga-Sieg?",
+        "answers": [
+          "8:0",
+          "10:0",
+          "12:0",
+          "14:0"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Beispiel: Welches Instrument musste das Geburtstagskind als Kind lernen?",
+        "answers": [
+          "Blockflöte",
+          "Klavier",
+          "Gitarre",
+          "Geige"
+        ],
+        "correct": 0
+      }
+    ],
+    [
+      {
+        "q": "Wie heißt der barocke Terrassengarten nördlich von Schloss Gottorf?",
+        "answers": [
+          "Lustgarten",
+          "Neuwerkgarten",
+          "Großer Garten",
+          "Fürstengarten"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "In welchem Jahr gewannen die VfL-Frauen erstmals die Champions League?",
+        "answers": [
+          "2010",
+          "2013",
+          "2016",
+          "2019"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Wie heißt das Braunkohlekraftwerk bei Helmstedt, das nach einigen Jahren in Reserve endgültig stillgelegt wurde?",
+        "answers": [
+          "Buschhaus",
+          "Lippendorf",
+          "Boxberg",
+          "Jänschwalde"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Welche beiden Salzburger Gaue treffen in Obertauern aufeinander?",
+        "answers": [
+          "Lungau und Pinzgau",
+          "Tennengau und Flachgau",
+          "Pinzgau und Pongau",
+          "Pongau und Lungau"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Wie heißen die Austern, die in List gezüchtet werden?",
+        "answers": [
+          "Nordsee Perle",
+          "Belon",
+          "Sylter Royal",
+          "Fines de Claire"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wann ist der Versuch einer Straftat immer strafbar?",
+        "answers": [
+          "Bei Verbrechen",
+          "Bei allen Vergehen",
+          "Nur bei Tötungsdelikten",
+          "Nur bei Wiederholungstätern"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Welches Major-Turnier gewann Bernhard Langer zweimal?",
+        "answers": [
+          "PGA Championship",
+          "The Open",
+          "US Open",
+          "US Masters"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Wer hat die meisten Bundesligaspiele bestritten?",
+        "answers": [
+          "Karl-Heinz Körbel",
+          "Thomas Müller",
+          "Manfred Kaltz",
+          "Oliver Kahn"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Beispiel: In welchem Jahr haben die Eltern geheiratet?",
+        "answers": [
+          "1985",
+          "1988",
+          "1991",
+          "1994"
+        ],
+        "correct": 1
+      }
+    ],
+    [
+      {
+        "q": "Welcher Hofgelehrte war maßgeblich am Bau des Gottorfer Riesenglobus beteiligt?",
+        "answers": [
+          "Gottfried Wilhelm Leibniz",
+          "Johannes Kepler",
+          "Adam Olearius",
+          "Tycho Brahe"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Seit wann ist Wolfsburg eine Großstadt mit über 100.000 Einwohnern?",
+        "answers": [
+          "1955",
+          "1972",
+          "1990",
+          "2005"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Welcher italienische Philosoph, später in Rom als Ketzer verbrannt, lehrte 1589 in Helmstedt?",
+        "answers": [
+          "Tommaso Campanella",
+          "Giordano Bruno",
+          "Pico della Mirandola",
+          "Galileo Galilei"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Welche antike Verkehrsverbindung führte schon über den Radstädter Tauernpass?",
+        "answers": [
+          "Die Via Claudia Augusta",
+          "Die Bernsteinstraße",
+          "Die Seidenstraße",
+          "Eine Römerstraße"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "An welchem Tag wird auf Sylt traditionell das Biikebrennen gefeiert?",
+        "answers": [
+          "6. Januar",
+          "21. Februar",
+          "24. Juni",
+          "31. Oktober"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Zwischen wie vielen Tagessätzen liegt eine Geldstrafe in der Regel?",
+        "answers": [
+          "1 bis 100",
+          "5 bis 360",
+          "10 bis 500",
+          "30 bis 720"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Welches Major gewann Martin Kaymer 2010?",
+        "answers": [
+          "US Masters",
+          "PGA Championship",
+          "The Open",
+          "US Open"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Wer erzielte 1963 das erste Tor der Bundesliga-Geschichte?",
+        "answers": [
+          "Lothar Emmerich",
+          "Gerd Müller",
+          "Uwe Seeler",
+          "Timo Konietzka"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Beispiel: Wie hieß die erste Klassenlehrerin des Geburtstagskindes?",
+        "answers": [
+          "Frau Meier",
+          "Frau Schulz",
+          "Frau Petersen",
+          "Frau Hansen"
+        ],
+        "correct": 2
+      }
+    ],
+    [
+      {
+        "q": "Wohin ließ Zar Peter der Große den Gottorfer Riesenglobus 1713 bringen?",
+        "answers": [
+          "Sankt Petersburg",
+          "Stockholm",
+          "Moskau",
+          "Kopenhagen"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Welches Sturmduo schoss den VfL 2008/09 zur Meisterschaft?",
+        "answers": [
+          "Edin Džeko und Bas Dost",
+          "Grafite und Edin Džeko",
+          "Grafite und Mario Mandžukić",
+          "Diego und Ivica Olić"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Unter welchem Herrscher wurde die Universität Helmstedt 1810 geschlossen?",
+        "answers": [
+          "Napoleon III.",
+          "Friedrich Wilhelm III.",
+          "Ernst August I.",
+          "Jérôme Bonaparte"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Obertauern ist keine eigene Gemeinde. Auf welche zwei Gemeinden ist der Ort aufgeteilt?",
+        "answers": [
+          "Untertauern und Tweng",
+          "Radstadt und Altenmarkt",
+          "Mauterndorf und St. Michael",
+          "Flachau und Wagrain"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Wie heißt der friesische Dialekt, der auf Sylt gesprochen wird?",
+        "answers": [
+          "Sölring",
+          "Öömrang",
+          "Fering",
+          "Halunder"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Wie hoch darf ein einzelner Tagessatz höchstens sein?",
+        "answers": [
+          "5.000 Euro",
+          "10.000 Euro",
+          "30.000 Euro",
+          "100.000 Euro"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Welchen Durchmesser hat ein Golfloch?",
+        "answers": [
+          "86 mm",
+          "108 mm",
+          "127 mm",
+          "150 mm"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Welcher Verein musste 1965 als erster wegen Lizenzverstößen zwangsweise absteigen?",
+        "answers": [
+          "Hertha BSC",
+          "Kickers Offenbach",
+          "Arminia Bielefeld",
+          "Tasmania Berlin"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Beispiel: Wie lautet der Geburtsname der Oma mütterlicherseits?",
+        "answers": [
+          "Jensen",
+          "Schröder",
+          "Hoffmann",
+          "Lange"
+        ],
+        "correct": 3
+      }
+    ],
+    [
+      {
+        "q": "Unter welchem Namen wird Schleswig im Jahr 804 erstmals schriftlich erwähnt?",
+        "answers": [
+          "Nordburg",
+          "Slesheim",
+          "Gottorpia",
+          "Sliesthorp"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Unter welchem Generaldirektor wurde der VW Käfer ab 1948 zum Exportschlager?",
+        "answers": [
+          "Ivan Hirst",
+          "Heinrich Nordhoff",
+          "Ferdinand Porsche",
+          "Carl Hahn"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Mit welcher Abtei war das Helmstedter Kloster St. Ludgeri über Jahrhunderte eng verbunden?",
+        "answers": [
+          "Abtei Corvey",
+          "Kloster Lorsch",
+          "Kloster Fulda",
+          "Abtei Werden"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "Was gaben die Beatles 1965 während der Dreharbeiten in Obertauern?",
+        "answers": [
+          "Ihre letzte gemeinsame Pressekonferenz",
+          "Ihr einziges Konzert in Österreich",
+          "Ihr erstes Fernsehinterview auf Deutsch",
+          "Ein Skirennen gegen Toni Sailer"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "In welchem Jahr schlossen sich Westerland, Sylt-Ost und Rantum zur Gemeinde Sylt zusammen?",
+        "answers": [
+          "1970",
+          "1990",
+          "2009",
+          "2019"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wie heißt der Irrtum über die tatsächlichen Voraussetzungen eines Rechtfertigungsgrundes, etwa bei vermeintlicher Notwehr?",
+        "answers": [
+          "Verbotsirrtum",
+          "Erlaubnistatbestandsirrtum",
+          "Tatbestandsirrtum",
+          "Erlaubnisirrtum"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Nach wie vielen Jahren Pause kehrte Golf 2016 in Rio ins olympische Programm zurück?",
+        "answers": [
+          "52",
+          "88",
+          "112",
+          "124"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Wie viele Spiele gewann Tasmania Berlin in der Rekord-Negativsaison 1965/66?",
+        "answers": [
+          "0",
+          "1",
+          "2",
+          "4"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Beispiel: In welchem Jahr wurde das Elternhaus gebaut?",
+        "answers": [
+          "1962",
+          "1971",
+          "1978",
+          "1984"
+        ],
+        "correct": 1
       }
     ]
   ]
