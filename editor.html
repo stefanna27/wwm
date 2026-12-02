@@ -89,6 +89,14 @@
   .ansRow.correct input[type=text] { border-color: var(--ok); }
   .hint { font-size: .85rem; color: var(--muted); margin-top: .35rem; }
   .add { width: 100%; padding: .8rem; border-style: dashed; }
+  header select { width: auto; padding: .4rem .6rem; font-weight: 600; }
+  .bdayNote { background: var(--panel); border: 1.5px solid var(--gold); border-radius: .9rem; padding: .9rem 1.1rem; margin-bottom: 1rem; }
+  .bdayNote p { margin: 0 0 .5rem; }
+  .bdayNote p:last-child { margin-bottom: 0; }
+  .imgPrev { display: flex; gap: 1rem; align-items: center; color: var(--muted); font-size: .92rem; }
+  .imgPrev img { max-height: 9rem; max-width: 14rem; border-radius: .5rem; border: 1.5px solid var(--line); }
+  .playTag { font-weight: 400; font-size: .85rem; color: var(--muted); margin-left: .4rem; }
+  .playTag.on { color: var(--ok); font-weight: 600; }
 
   @media (max-width: 760px) {
     .layout { grid-template-columns: 1fr; }
@@ -106,6 +114,10 @@
   <h1>Quiz-Editor</h1>
   <span class="status" id="status"></span>
   <span id="tools" class="hidden">
+    <select id="fileSel" aria-label="Fragendatei">
+      <option value="questions.json">Normale Fragen</option>
+      <option value="geburtstag.json">Geburtstagsmodus</option>
+    </select>
     <button id="exportBtn">Export</button>
     <button id="importBtn">Import</button>
     <input type="file" id="importFile" accept=".json,application/json" hidden>
@@ -125,7 +137,10 @@
   </div>
   <div class="grid2">
     <div><label for="branch">Branch</label><input type="text" id="branch" value="main" autocomplete="off"></div>
-    <div><label for="path">Datei</label><input type="text" id="path" value="questions.json" autocomplete="off"></div>
+    <div><label for="path">Datei</label><select id="path">
+      <option value="questions.json">questions.json (normal)</option>
+      <option value="geburtstag.json">geburtstag.json (Geburtstag)</option>
+    </select></div>
   </div>
   <div class="field"><label for="token">Access-Token</label><input type="password" id="token" autocomplete="off" placeholder="github_pat_…"></div>
   <label class="check"><input type="checkbox" id="remember"> Token für diese Browser-Sitzung merken</label>
@@ -162,6 +177,28 @@ let data = null;         // { title, intro, levels: [[frage, …] × 15] }
 let sha = null;          // Version der Datei auf GitHub (für Konfliktschutz)
 let dirty = false;
 let sel = 0;             // -1 = Allgemein, 0–14 = Stufe
+const BDAY_FILE = "geburtstag.json";
+const JOKE = "Scheiß egal, ich habe Geburtstag!";
+const IMG_DIR = "Bilder";
+const IMG_EXT = ["jpg", "jpeg", "png", "webp", "gif", "JPG", "JPEG", "PNG"];
+const isBday = () => cfg.path === BDAY_FILE;
+let imgCache = {};
+
+// Sucht Bilder/Frage_N mit gängigen Endungen (wie im Quiz)
+function findImage(base) {
+  return new Promise(resolve => {
+    let k = 0;
+    const tryNext = () => {
+      if (k >= IMG_EXT.length) return resolve(null);
+      const url = `${base}.${IMG_EXT[k++]}`;
+      const img = new Image();
+      img.onload = () => resolve(url);
+      img.onerror = tryNext;
+      img.src = url;
+    };
+    tryNext();
+  });
+}
 
 /* ---------- Hilfen ---------- */
 const store = {          // sessionStorage nur, wenn verfügbar
@@ -180,7 +217,7 @@ function setDirty(on) {
   if (on) setStatus("Ungespeicherte Änderungen", "dirty");
 }
 
-function emptyQuestion() { return { q: "", answers: ["", "", "", ""], correct: 0, telefon: "" }; }
+function emptyQuestion() { return { lead: "", q: "", answers: ["", "", "", ""], correct: 0 }; }
 function isValid(q) { return q.q.trim() && q.answers.every(a => a.trim()); }
 
 function normalize(raw) {
@@ -188,10 +225,10 @@ function normalize(raw) {
   for (let i = 0; i < N; i++) {
     const list = Array.isArray(raw?.levels?.[i]) ? raw.levels[i] : [];
     d.levels.push(list.map(q => ({
+      lead: String(q?.lead ?? ""),
       q: String(q?.q ?? ""),
       answers: [0, 1, 2, 3].map(k => String(q?.answers?.[k] ?? "")),
-      correct: [0, 1, 2, 3].includes(q?.correct) ? q.correct : 0,
-      telefon: String(q?.telefon ?? "")
+      correct: [0, 1, 2, 3].includes(q?.correct) ? q.correct : 0
     })));
   }
   return d;
@@ -203,7 +240,7 @@ function serialize() {
     intro: data.intro,
     levels: data.levels.map(list => list.map(q => {
       const o = { q: q.q.trim(), answers: q.answers.map(a => a.trim()), correct: q.correct };
-      if (q.telefon.trim()) o.telefon = q.telefon.trim();
+      if (q.lead.trim()) o.lead = q.lead.trim();
       return o;
     }))
   }, null, 2) + "\n";
@@ -321,6 +358,7 @@ async function connect() {
     $("login").classList.add("hidden");
     $("editor").classList.remove("hidden");
     $("tools").classList.remove("hidden");
+    $("fileSel").value = cfg.path;
     setDirty(false);
     setStatus(sha ? `${cfg.repo}/${cfg.path} geladen` : `${cfg.path} existiert noch nicht – wird beim Speichern angelegt`, sha ? "" : "dirty");
     sel = 0;
@@ -377,9 +415,32 @@ function renderPane() {
 
   const list = data.levels[sel];
   const head = document.createElement("div");
-  head.innerHTML = `<h2>Stufe ${sel + 1} · ${euro(LADDER[sel])}${SAFE.includes(sel) ? " (Sicherheitsstufe)" : ""}</h2>
-    <p>${list.length} Frage(n). Pro Spiel wird per Seed eine davon gezogen. Richtige Antwort per Radio-Button markieren.</p>`;
-  pane.appendChild(head);
+  if (isBday()) {
+    head.innerHTML = `<h2>Stufe ${sel + 1} · ${euro(LADDER[sel])}</h2>
+      <p>Geburtstagsmodus: Gespielt wird immer nur die <b>erste</b> Frage dieser Stufe.</p>
+      <div class="bdayNote">
+        ${sel < N - 1 ? `<p>Eine falsche Antwort lautet „${JOKE}“ und leuchtet bei der Auflösung grün. Fehlt sie, setzt das Quiz sie automatisch ein.</p>` : `<p>Millionenfrage: hier gibt es keine Spaßantwort.</p>`}
+        <div class="imgPrev" id="imgPrev">Suche Bild …</div>
+      </div>`;
+    pane.appendChild(head);
+    const base = `${IMG_DIR}/Frage_${sel + 1}`;
+    imgCache[sel] ??= findImage(base);
+    const prev = head.querySelector("#imgPrev");
+    imgCache[sel].then(url => {
+      if (!prev.isConnected) return;
+      if (url) {
+        prev.innerHTML = `<img alt=""><span></span>`;
+        prev.querySelector("img").src = url;
+        prev.querySelector("span").textContent = `Bild: ${url}`;
+      } else {
+        prev.textContent = `Kein Bild (optional). Ablegen als ${base}.jpg oder .png im Repo.`;
+      }
+    });
+  } else {
+    head.innerHTML = `<h2>Stufe ${sel + 1} · ${euro(LADDER[sel])}${SAFE.includes(sel) ? " (Sicherheitsstufe)" : ""}</h2>
+      <p>${list.length} Frage(n). Pro Spiel wird per Seed eine davon gezogen. Richtige Antwort per Radio-Button markieren.</p>`;
+    pane.appendChild(head);
+  }
 
   list.forEach((q, idx) => pane.appendChild(questionCard(q, idx)));
 
@@ -401,14 +462,13 @@ function questionCard(q, idx) {
   card.className = "card" + (isValid(q) ? "" : " invalid");
   card.innerHTML = `
     <div class="cardHead">
-      <b>Frage ${idx + 1}</b>
+      <b>Frage ${idx + 1}${isBday() ? (idx === 0 ? '<span class="playTag on">wird gespielt</span>' : '<span class="playTag">wird nicht gespielt</span>') : ""}</b>
       <label style="margin:0;font-weight:400">Stufe <select class="move"></select></label>
       <button class="danger del">Löschen</button>
     </div>
-    <textarea class="qtext" rows="2" placeholder="Fragetext"></textarea>
-    <div class="ans"></div>
-    <input type="text" class="tel" placeholder="Telefonjoker-Text (optional, sonst automatisch)">
-    <div class="hint">Leer gelassen erzeugt der Telefonjoker einen Tipp, der zu 80 % stimmt.</div>`;
+    <textarea class="leadtext" rows="3" placeholder="Einleitung (optional): 2–3 Sätze, die erst einmal in die Irre führen"></textarea>
+    <textarea class="qtext" rows="2" placeholder="Fragetext" style="margin-top:.5rem"></textarea>
+    <div class="ans"></div>`;
 
   const refreshValidity = () => {
     card.classList.toggle("invalid", !isValid(q));
@@ -418,6 +478,9 @@ function questionCard(q, idx) {
   const qtext = card.querySelector(".qtext");
   qtext.value = q.q;
   qtext.oninput = () => { q.q = qtext.value; setDirty(true); refreshValidity(); };
+  const leadtext = card.querySelector(".leadtext");
+  leadtext.value = q.lead;
+  leadtext.oninput = () => { q.lead = leadtext.value; setDirty(true); };
 
   const ans = card.querySelector(".ans");
   const radioName = `c-${sel}-${idx}-${Math.random().toString(36).slice(2, 6)}`;
@@ -436,10 +499,6 @@ function questionCard(q, idx) {
     text.oninput = () => { q.answers[i] = text.value; setDirty(true); refreshValidity(); };
     ans.appendChild(row);
   });
-
-  const tel = card.querySelector(".tel");
-  tel.value = q.telefon;
-  tel.oninput = () => { q.telefon = tel.value; setDirty(true); };
 
   const move = card.querySelector(".move");
   LADDER.forEach((v, i) => {
@@ -470,7 +529,7 @@ $("exportBtn").onclick = () => {
   const blob = new Blob([serialize()], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "questions.json";
+  a.download = cfg.path.split("/").pop();
   a.click();
   URL.revokeObjectURL(a.href);
 };
@@ -491,12 +550,33 @@ $("importFile").onchange = async e => {
 };
 $("reloadBtn").onclick = async () => {
   if (dirty && !confirm("Ungespeicherte Änderungen verwerfen und neu von GitHub laden?")) return;
+  imgCache = {};
   try {
     data = await loadFromGitHub();
     setDirty(false);
     setStatus("Neu geladen");
     renderAll();
   } catch (e) { setStatus(e.message, "err"); }
+};
+
+$("fileSel").onchange = async e => {
+  const target = e.target.value;
+  if (dirty && !confirm("Ungespeicherte Änderungen verwerfen und die Datei wechseln?")) { e.target.value = cfg.path; return; }
+  const prev = cfg.path;
+  cfg.path = target;
+  imgCache = {};
+  try {
+    data = await loadFromGitHub();
+    if (store.get("quizEditorCfg")) store.set("quizEditorCfg", JSON.stringify(cfg));
+    setDirty(false);
+    setStatus(sha ? `${cfg.path} geladen` : `${cfg.path} existiert noch nicht – wird beim Speichern angelegt`, sha ? "" : "dirty");
+    sel = 0;
+    renderAll();
+  } catch (err) {
+    cfg.path = prev;
+    e.target.value = prev;
+    setStatus(err.message, "err");
+  }
 };
 
 $("saveBtn").onclick = save;

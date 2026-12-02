@@ -45,6 +45,14 @@
   #start { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; }
   #start h1 { font-size: clamp(2.5rem, 7vw, 7rem); line-height: 1; margin: 0 0 1.5rem; }
   #start p { color: var(--muted); max-width: 40ch; margin: 0 0 1.5rem; }
+  .modeRow { display: inline-flex; align-items: center; gap: .7rem; margin-bottom: 1.2rem; font-weight: 600; cursor: pointer; user-select: none; }
+  .modeRow input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .switch { position: relative; flex: none; width: 2.8em; height: 1.5em; border-radius: 1em; background: var(--line); transition: background .2s; }
+  .switch::after { content: ""; position: absolute; top: .2em; left: .2em; width: 1.1em; height: 1.1em; border-radius: 50%; background: var(--panel); transition: transform .2s; }
+  .modeRow input:checked + .switch { background: var(--gold); }
+  .modeRow input:checked + .switch::after { transform: translateX(1.3em); }
+  .modeRow input:focus-visible + .switch { outline: 3px solid var(--gold); outline-offset: 3px; }
+  #start p.bdayInfo { font-size: .85em; margin-top: -.4rem; }
   .seedRow { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.5rem; }
   .seedRow label { color: var(--muted); font-weight: 600; }
   .seedRow input { width: 8em; text-align: center; letter-spacing: .15em; text-transform: uppercase; padding: .35em .5em;
@@ -56,8 +64,8 @@
   .editorLink { position: absolute; right: 1.2rem; bottom: 1rem; font-size: .7em; color: var(--muted); }
 
   /* Spiel */
-  #game { display: grid; grid-template-columns: 1fr minmax(14rem, 22vw); gap: 3vw; }
-  .main { display: flex; flex-direction: column; gap: 2.2vh; min-width: 0; }
+  #game { display: grid; grid-template-columns: 1fr minmax(14rem, 22vw); grid-template-rows: minmax(0, 1fr); gap: 3vw; }
+  .main { display: flex; flex-direction: column; gap: 2.2vh; min-width: 0; min-height: 0; }
   .top { display: flex; justify-content: space-between; align-items: center; }
   .jokers { display: flex; gap: 1.2vw; }
   .joker { width: 6vw; min-width: 4.5rem; aspect-ratio: 3/2; border-radius: 50%; border: 3px solid var(--gold);
@@ -68,20 +76,27 @@
   .now { font-size: 1.5em; color: var(--gold); text-align: right; line-height: 1.1; }
   .now small { display: block; font-size: .55em; color: var(--muted); font-family: "Barlow", sans-serif; font-weight: 600; }
 
-  .stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
-  .helper { min-width: 55%; background: var(--panel); border: 2px solid var(--line); border-radius: 1rem; padding: 1.2rem 2rem; }
-  .bars { display: flex; gap: 2vw; height: 22vh; align-items: flex-end; text-align: center; }
-  .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
-  .bar .fill { width: 100%; background: var(--gold); border-radius: .3rem .3rem 0 0; transform-origin: bottom; animation: grow 1s ease; }
-  @keyframes grow { from { transform: scaleY(0); } }
-  .phone { font-style: italic; font-size: 1.2em; margin: 0; }
+  /* Bühne: Fragenbild und Joker-Hinweis */
+  .stage { flex: 1; position: relative; min-height: 0; }
+  .stage.hasImg { min-height: 10vh; }   /* Bild schrumpft lieber, als Buttons zu verdrängen */
+  .qimg { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%;
+    border: 3px solid var(--line); border-radius: .8rem; box-shadow: 0 .6rem 2rem rgba(0,0,0,.25); }
+  .helper { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1;
+    width: max-content; max-width: 70%; background: var(--panel); border: 3px solid var(--gold); border-radius: 1rem; padding: 1.4rem 2.4rem;
+    display: flex; align-items: center; gap: 1.6rem; cursor: pointer; animation: pop .35s ease; }
+  .helper svg { width: 4.5em; flex: none; fill: var(--gold); }
+  .helper h3 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.8em; line-height: 1.1; margin: 0 0 .3rem; color: var(--gold); }
+  .helper p { margin: 0; font-size: 1.15em; }
+  @keyframes pop { from { opacity: 0; transform: translate(-50%, -50%) scale(.9); } }
 
   .row { position: relative; }
   .row::before { content: ""; position: absolute; left: -3vw; right: -3vw; top: 50%; height: 2px; background: var(--line); }
   .shape { position: relative; padding: 2px; background: var(--line);
     clip-path: polygon(1.6rem 0, calc(100% - 1.6rem) 0, 100% 50%, calc(100% - 1.6rem) 100%, 1.6rem 100%, 0 50%); }
   .shape > .inner { clip-path: inherit; background: var(--panel); padding: 1.6vh 2.6rem; }
-  .question .inner { text-align: center; font-weight: 600; font-size: 1.35em; min-height: 14vh; display: grid; place-items: center; }
+  .question .inner { text-align: center; font-weight: 600; font-size: 1.35em; min-height: 14vh; display: grid; place-content: center; }
+  .question .lead { margin: 0 auto .5em; max-width: 62em; font-size: .68em; font-weight: 400; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+  .question .qmain { text-wrap: balance; }
 
   .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6vh 2vw; }
   .answer { background: none; border: 0; padding: 0; width: 100%; text-align: left; color: inherit; }
@@ -105,6 +120,8 @@
   .ladder li.safe { color: var(--gold); }
   .ladder li.done { opacity: .45; }
   .ladder li.current { background: var(--lock); color: #111; }
+  .ladder .ok { color: var(--right); }
+  .ladder .miss { color: var(--wrong); }
   .seedInfo { position: fixed; left: 1rem; bottom: .6rem; font-size: .65em; color: var(--muted); }
 
   /* Ergebnis */
@@ -116,7 +133,8 @@
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
   @media (prefers-reduced-motion: reduce) {
     #confetti { display: none; }
-    .answer.right .shape, .answer.right .inner, .bar .fill { animation: none; }
+    .answer.right .shape, .answer.right .inner, .helper { animation: none; }
+    .switch, .switch::after { transition: none; }
   }
 </style>
 </head>
@@ -126,7 +144,13 @@
 <section id="start">
   <h1 class="cond" id="title">Lade Fragen …</h1>
   <p id="intro"></p>
-  <div class="seedRow">
+  <label class="modeRow">
+    <input type="checkbox" id="bdayToggle">
+    <span class="switch"></span>
+    <span>Geburtstagsmodus</span>
+  </label>
+  <p class="bdayInfo hidden" id="bdayInfo"></p>
+  <div class="seedRow" id="seedRow">
     <label for="seed">Seed</label>
     <input id="seed" autocomplete="off" spellcheck="false" maxlength="20">
     <button class="btn quiet" id="rollBtn">Neu würfeln</button>
@@ -136,12 +160,12 @@
     <button class="btn quiet" id="fsBtn">Vollbild</button>
   </div>
   <p class="msg" id="loadMsg"></p>
-  <label class="btn quiet hidden" id="fileLabel">questions.json auswählen
+  <label class="btn quiet hidden" id="fileLabel"><span id="fileLabelText">Datei auswählen</span>
     <input type="file" accept=".json,application/json" id="fileInput" hidden>
   </label>
   <div class="keys">
     <kbd>A</kbd>–<kbd>D</kbd> Antwort wählen · <kbd>Enter</kbd> einloggen / weiter ·
-    <kbd>1</kbd> 50:50 · <kbd>2</kbd> Publikum · <kbd>3</kbd> Telefon · <kbd>F</kbd> Vollbild
+    <kbd>1</kbd> 50:50 · <kbd>2</kbd> Publikum alle · <kbd>3</kbd> Publikum eine Person · <kbd>F</kbd> Vollbild
   </div>
   <a class="editorLink" href="editor.html">Fragen bearbeiten</a>
 </section>
@@ -151,12 +175,15 @@
     <div class="top">
       <div class="jokers">
         <button class="joker" id="j50" aria-label="50:50-Joker">50:50</button>
-        <button class="joker" id="jAud" aria-label="Publikumsjoker"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M1 20c0-4 3-6 6-6s6 2 6 6zM11 20c0-4 3-6 6-6s6 2 6 6z"/></svg></button>
-        <button class="joker" id="jTel" aria-label="Telefonjoker"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></button>
+        <button class="joker" id="jAll" aria-label="Publikumsjoker: alle"></button>
+        <button class="joker" id="jOne" aria-label="Publikumsjoker: eine Person"></button>
       </div>
       <div class="now cond" id="now"></div>
     </div>
-    <div class="stage"><div class="helper hidden" id="helper" aria-live="polite"></div></div>
+    <div class="stage" id="stage">
+      <img class="qimg hidden" id="qimg" alt="">
+      <div class="helper hidden" id="helper" aria-live="polite" title="Klicken zum Ausblenden"></div>
+    </div>
     <div class="row question"><div class="shape"><div class="inner" id="question"></div></div></div>
     <div class="answers" id="answers"></div>
     <div class="controls">
@@ -177,21 +204,51 @@
 </section>
 
 <script>
-/* Die Fragen kommen aus questions.json (wird im Editor gepflegt). */
-const DATA_URL = "questions.json";
-const LOCK_DELAY = 2500;   // Spannungspause nach dem Einloggen (ms)
+/* =========================================================
+   EINSTELLUNGEN
+   ========================================================= */
+const FILES = {
+  normal: "questions.json",     // Fragenpool, pro Spiel per Seed gezogen
+  birthday: "geburtstag.json"   // Geburtstagsmodus: feste Fragen, erste Frage je Stufe
+};
+const LOCK_DELAY = 2500;        // Spannungspause nach dem Einloggen (ms)
+
+// Geburtstagsmodus
+const JOKE = "Scheiß egal, ich habe Geburtstag!";   // ersetzt in Frage 1–14 eine falsche Antwort
+const IMG_DIR = "Bilder";                            // Bilder heißen Frage_1 … Frage_15
+const IMG_EXT = ["jpg", "jpeg", "png", "webp", "gif", "JPG", "JPEG", "PNG"];
+const BDAY_END = {
+  title: "Alles Gute zum Geburtstag!",
+  text: n => `${n} von 15 Fragen richtig – die Million gibt's heute trotzdem.`
+};
+/* ========================================================= */
 
 const LADDER = [50, 100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 500000, 1000000];
 const SAFE = [4, 9];       // Sicherheitsstufen: 500 € und 16.000 €
 const N = 15;
 const LETTERS = ["A", "B", "C", "D"];
-const JOKERS = ["j50", "jAud", "jTel"];
+const JOKERS = ["j50", "jAll", "jOne"];
 const $ = id => document.getElementById(id);
 const euro = v => v.toLocaleString("de-DE") + " €";
 
-let DATA = null;           // kompletter Fragenpool
-let QUESTIONS = [];        // die 15 gezogenen Fragen dieses Spiels
-const S = { phase: "start", current: 0, used: [], removed: [], pending: null, selected: null, helper: null, result: null, seed: "" };
+// Icons und Texte der beiden Publikumsjoker
+const ICON_ALL = `<svg viewBox="0 0 24 24"><circle cx="5" cy="8" r="2.4"/><circle cx="12" cy="6.5" r="2.8"/><circle cx="19" cy="8" r="2.4"/><path d="M0 19c0-3.2 2.2-5 5-5 1.3 0 2.4.4 3.2 1.1A6 6 0 0 0 6.5 19zM17.5 19a6 6 0 0 0-1.7-3.9c.8-.7 1.9-1.1 3.2-1.1 2.8 0 5 1.8 5 5zM7.5 19.5c0-3.4 2-5.6 4.5-5.6s4.5 2.2 4.5 5.6z"/></svg>`;
+const ICON_ONE = `<svg viewBox="0 0 24 24"><circle cx="10" cy="7" r="3.2"/><path d="M3.5 21c0-4.2 2.9-7 6.5-7s6.5 2.8 6.5 7z"/><path d="M17.2 2.2c.5-.3 1.1-.1 1.4.4l2.2 4.3c.3.5.1 1.1-.4 1.4-.5.3-1.1.1-1.4-.4l-2.2-4.3c-.3-.5-.1-1.1.4-1.4z"/></svg>`;
+const JOKER_INFO = {
+  jAll: { icon: ICON_ALL, title: "Publikumsjoker – alle",
+          text: "Jetzt ist das ganze Publikum gefragt: Wer möchte, sagt seine Meinung." },
+  jOne: { icon: ICON_ONE, title: "Publikumsjoker – eine Person",
+          text: "Wer sich sicher ist, meldet sich. Eine Person aus dem Publikum gibt ihren Tipp ab." }
+};
+
+const POOL = { normal: null, birthday: null };   // geladene Fragendateien
+const LOAD_ERR = { normal: "", birthday: "" };
+let mode = location.hash === "#geburtstag" ? "birthday" : "normal";
+let QUESTIONS = [];        // die 15 Fragen dieses Spiels
+let images = [];           // Geburtstagsmodus: Bild-URL je Frage oder null
+let imagesReady = null;
+let loaded = false, starting = false;
+const S = { phase: "start", bday: false, current: 0, used: [], removed: [], pending: null, selected: null, helper: null, marks: [], result: null, seed: "" };
 
 /* ---------- Seed: gleicher Seed = gleiche Fragenauswahl ---------- */
 function hashString(str) {
@@ -216,15 +273,9 @@ function randomSeed() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   return Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
 }
-function drawQuestions(seed) {
-  const rng = mulberry32(hashString(seed));
-  return DATA.levels.map(list => list[Math.floor(rng() * list.length)]);
-}
 
 /* ---------- Fragen laden ---------- */
-function isValid(q) {
-  return q.q.trim() && q.answers.every(a => a.trim());
-}
+function isValid(q) { return q.q.trim() && q.answers.every(a => a.trim()); }
 function normalize(raw) {
   const levels = [];
   for (let i = 0; i < N; i++) {
@@ -233,68 +284,170 @@ function normalize(raw) {
       q: String(q?.q ?? ""),
       answers: [0, 1, 2, 3].map(k => String(q?.answers?.[k] ?? "")),
       correct: [0, 1, 2, 3].includes(q?.correct) ? q.correct : 0,
-      telefon: q?.telefon ? String(q.telefon) : ""
+      lead: String(q?.lead ?? "").trim()       // optionale Einleitung
     })).filter(isValid));
   }
   return { title: String(raw?.title || "Geburtstagsquiz"), intro: String(raw?.intro || ""), levels };
 }
 
-function setData(raw) {
-  DATA = normalize(raw);
-  $("title").textContent = DATA.title;
-  $("intro").textContent = DATA.intro;
-  document.title = DATA.title;
-  const empty = DATA.levels.map((l, i) => l.length ? null : i + 1).filter(Boolean);
-  const total = DATA.levels.reduce((s, l) => s + l.length, 0);
-  if (empty.length) {
-    message(`Für Stufe ${empty.join(", ")} gibt es noch keine (vollständige) Frage. Bitte im Editor ergänzen.`, true);
-    $("startBtn").disabled = true;
-  } else {
-    message(`Fragenpool: ${total} Fragen auf 15 Stufen.`);
-    $("startBtn").disabled = false;
-  }
-}
-
-function message(text, err = false) {
-  $("loadMsg").textContent = text;
-  $("loadMsg").classList.toggle("err", err);
-}
-
-async function load() {
+async function loadFile(which) {
   try {
-    const r = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    setData(await r.json());
+    const r = await fetch(`${FILES[which]}?t=${Date.now()}`, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status === 404 ? "Datei nicht gefunden" : "HTTP " + r.status);
+    POOL[which] = normalize(await r.json());
+    LOAD_ERR[which] = "";
   } catch (e) {
-    $("title").textContent = "Geburtstagsquiz";
-    message("questions.json konnte nicht geladen werden (" + e.message + "). Datei manuell auswählen:", true);
-    $("fileLabel").classList.remove("hidden");
+    POOL[which] = null;
+    LOAD_ERR[which] = e instanceof SyntaxError ? "kein gültiges JSON" : e.message;
   }
 }
+
+async function loadAll() {
+  await Promise.all([loadFile("normal"), loadFile("birthday")]);
+  loaded = true;
+  updateStart();
+}
+
 $("fileInput").onchange = async e => {
   const file = e.target.files[0];
+  e.target.value = "";
   if (!file) return;
   try {
-    setData(JSON.parse(await file.text()));
-    $("fileLabel").classList.add("hidden");
+    POOL[mode] = normalize(JSON.parse(await file.text()));
+    updateStart();
   } catch {
     message("Die Datei ist kein gültiges JSON.", true);
   }
 };
 
-/* ---------- Spiellogik ---------- */
+/* ---------- Bilder: Bilder/Frage_1 … Frage_15 ---------- */
+function findImage(base) {
+  return new Promise(resolve => {
+    let k = 0;
+    const tryNext = () => {
+      if (k >= IMG_EXT.length) return resolve(null);
+      const url = `${base}.${IMG_EXT[k++]}`;
+      const img = new Image();
+      img.onload = () => resolve(url);
+      img.onerror = tryNext;
+      img.src = url;
+    };
+    tryNext();
+  });
+}
+function prepareImages() {
+  if (!imagesReady) {
+    imagesReady = Promise.all(LADDER.map((_, i) => findImage(`${IMG_DIR}/Frage_${i + 1}`))).then(list => {
+      images = list;
+      updateStart();
+      return list;
+    });
+  }
+  return imagesReady;
+}
+
+/* ---------- Startbildschirm ---------- */
+function message(text, err = false) {
+  $("loadMsg").textContent = text;
+  $("loadMsg").classList.toggle("err", err);
+}
+
+function updateStart() {
+  const bday = mode === "birthday";
+  $("bdayToggle").checked = bday;
+  $("seedRow").classList.toggle("hidden", bday);
+  $("bdayInfo").classList.toggle("hidden", !bday);
+  if (bday) {
+    const found = images.map((u, i) => u ? i + 1 : null).filter(Boolean);
+    $("bdayInfo").textContent = !images.length ? `Suche Bilder im Ordner „${IMG_DIR}“ …`
+      : found.length ? `Bilder gefunden für Frage ${found.join(", ")}.`
+      : `Keine Bilder im Ordner „${IMG_DIR}“ gefunden (optional).`;
+  }
+  if (!loaded) return;
+
+  const pool = POOL[mode];
+  $("fileLabelText").textContent = FILES[mode] + " auswählen";
+  if (!pool) {
+    $("title").textContent = bday ? "Geburtstagsmodus" : "Geburtstagsquiz";
+    $("intro").textContent = "";
+    message(`${FILES[mode]} konnte nicht geladen werden (${LOAD_ERR[mode] || "unbekannter Fehler"}). Datei manuell auswählen:`, true);
+    $("fileLabel").classList.remove("hidden");
+    $("startBtn").disabled = true;
+    return;
+  }
+  $("fileLabel").classList.add("hidden");
+  $("title").textContent = pool.title;
+  $("intro").textContent = pool.intro;
+  document.title = pool.title;
+
+  const empty = pool.levels.map((l, i) => l.length ? null : i + 1).filter(Boolean);
+  if (empty.length) {
+    message(`In ${FILES[mode]} fehlt für Stufe ${empty.join(", ")} noch eine vollständige Frage. Bitte im Editor ergänzen.`, true);
+    $("startBtn").disabled = true;
+    return;
+  }
+  const total = pool.levels.reduce((s, l) => s + l.length, 0);
+  message(bday ? "Geburtstagsmodus: 14 feste Fragen plus Millionenfrage. Es geht immer weiter." : `Fragenpool: ${total} Fragen auf 15 Stufen.`);
+  $("startBtn").disabled = false;
+}
+
+$("bdayToggle").onchange = e => {
+  mode = e.target.checked ? "birthday" : "normal";
+  history.replaceState(null, "", mode === "birthday" ? "#geburtstag" : location.pathname + location.search);
+  if (mode === "birthday") prepareImages();
+  updateStart();
+};
+
+/* ---------- Spielvorbereitung ---------- */
+const squash = s => s.toLowerCase().replace(/[^a-zäöüß]/g, "");
+
+// Kopie der Frage; im Geburtstagsmodus wird eine falsche Antwort zur Spaßantwort
+function prepare(q, withJoke) {
+  const p = { q: q.q, lead: q.lead, answers: [...q.answers], correct: q.correct, joke: -1 };
+  if (!withJoke) return p;
+  p.joke = p.answers.findIndex((a, i) => i !== p.correct && squash(a) === squash(JOKE));
+  if (p.joke < 0) {
+    const wrong = [0, 1, 2, 3].filter(i => i !== p.correct);
+    p.joke = wrong[hashString(p.q) % 3];     // fest, nicht zufällig pro Spiel
+    p.answers[p.joke] = JOKE;
+  }
+  return p;
+}
+
+function isRight(i) {
+  const q = QUESTIONS[S.current];
+  return i === q.correct || i === q.joke;
+}
+
 function secured() {
   const reached = SAFE.filter(i => i < S.current);
   return reached.length ? LADDER[reached[reached.length - 1]] : 0;
 }
+const rightCount = () => S.marks.filter(Boolean).length;
 
-function startGame() {
-  if (!DATA || $("startBtn").disabled) return;
-  S.seed = ($("seed").value.trim() || randomSeed()).toUpperCase();
-  $("seed").value = S.seed;
-  QUESTIONS = drawQuestions(S.seed);
-  S.current = 0; S.used = []; S.result = null;
-  $("seedInfo").textContent = "Seed " + S.seed;
+async function startGame() {
+  if (starting || S.phase !== "start" || $("startBtn").disabled) return;
+  const pool = POOL[mode];
+  if (!pool) return;
+  starting = true;
+  document.activeElement?.blur();
+  S.bday = mode === "birthday";
+
+  if (S.bday) {
+    $("startBtn").disabled = true;
+    await prepareImages();
+    $("startBtn").disabled = false;
+    QUESTIONS = pool.levels.map((list, i) => prepare(list[0], i < N - 1));
+    $("seedInfo").textContent = "Geburtstagsmodus";
+  } else {
+    S.seed = ($("seed").value.trim() || randomSeed()).toUpperCase();
+    $("seed").value = S.seed;
+    const rng = mulberry32(hashString(S.seed));
+    QUESTIONS = pool.levels.map(list => prepare(list[Math.floor(rng() * list.length)], false));
+    $("seedInfo").textContent = "Seed " + S.seed;
+  }
+  S.current = 0; S.used = []; S.marks = []; S.result = null;
+  starting = false;
   newQuestion();
 }
 
@@ -302,6 +455,7 @@ function backToStart() {
   S.phase = "start";
   $("seed").value = randomSeed();
   render();
+  updateStart();
 }
 
 function newQuestion() {
@@ -310,6 +464,7 @@ function newQuestion() {
   render();
 }
 
+/* ---------- Spielablauf ---------- */
 function pick(i) {
   if (S.phase !== "question" || S.removed.includes(i)) return;
   S.pending = i;
@@ -321,20 +476,25 @@ function lockIn() {
   S.selected = S.pending; S.pending = null; S.phase = "locked";
   render();
   setTimeout(() => {
-    const ok = S.selected === QUESTIONS[S.current].correct;
+    const ok = isRight(S.selected);
+    S.marks[S.current] = ok;
     S.phase = "reveal";
     render();
+    if (S.bday) return;                       // Geburtstag: es geht immer weiter
     if (!ok) setTimeout(() => finish("lost"), 3000);
     else if (S.current === N - 1) setTimeout(() => finish("won"), 2500);
   }, LOCK_DELAY);
 }
 
 function canNext() {
-  return S.phase === "reveal" && S.selected === QUESTIONS[S.current].correct && S.current < N - 1;
+  if (S.phase !== "reveal") return false;
+  if (S.bday) return true;
+  return isRight(S.selected) && S.current < N - 1;
 }
 
 function next() {
   if (!canNext()) return;
+  if (S.bday && S.current === N - 1) return finish("birthday");
   S.current++;
   newQuestion();
 }
@@ -342,43 +502,19 @@ function next() {
 function joker(id) {
   if (S.phase !== "question" || S.used.includes(id)) return;
   const q = QUESTIONS[S.current];
-  const visible = () => [0, 1, 2, 3].filter(i => !S.removed.includes(i));
   S.used.push(id);
-
   if (id === "j50") {
-    S.removed = [0, 1, 2, 3].filter(i => i !== q.correct).sort(() => Math.random() - .5).slice(0, 2);
+    // Die Geburtstagsantwort bleibt immer stehen
+    S.removed = [0, 1, 2, 3].filter(i => i !== q.correct && i !== q.joke).sort(() => Math.random() - .5).slice(0, 2);
     if (S.removed.includes(S.pending)) S.pending = null;
   }
-  if (id === "jAud") {
-    const confidence = 0.75 - 0.35 * (S.current / (N - 1));
-    const votes = [0, 0, 0, 0];
-    votes[q.correct] = Math.round(100 * (confidence + Math.random() * 0.15));
-    let rest = 100 - votes[q.correct];
-    const others = visible().filter(i => i !== q.correct);
-    others.forEach((i, k) => {
-      const v = k === others.length - 1 ? rest : Math.round(rest * Math.random());
-      votes[i] = v; rest -= v;
-    });
-    S.helper = { type: "aud", votes };
-  }
-  if (id === "jTel") {
-    let msg = q.telefon;
-    if (!msg) {
-      const sure = Math.random() < 0.8;
-      const vis = visible();
-      const p = sure ? q.correct : vis[Math.floor(Math.random() * vis.length)];
-      msg = sure
-        ? `Ich bin mir ziemlich sicher: ${LETTERS[p]}, ${q.answers[p]}.`
-        : `Puh, schwierig … ich würde auf ${LETTERS[p]} tippen, aber verlass dich nicht drauf.`;
-    }
-    S.helper = { type: "tel", msg };
-  }
+  if (id === "jAll" || id === "jOne") S.helper = { type: id };
   render();
 }
 
 let quitArmed = false, quitTimer;
 function quit() {
-  if (S.phase !== "question") return;
+  if (S.phase !== "question" || S.bday) return;
   if (!quitArmed) {
     quitArmed = true;
     render();
@@ -390,15 +526,16 @@ function quit() {
 }
 
 function finish(reason) {
-  if (reason === "won") S.result = { title: "Alle Fragen richtig!", amount: LADDER[N - 1], text: "Du kennst das Geburtstagskind wie kein anderer." };
-  else if (reason === "quit") S.result = { title: "Ausgestiegen", amount: S.current > 0 ? LADDER[S.current - 1] : 0, text: "Klug gespielt. Diesen Betrag nimmst du mit." };
+  if (reason === "birthday") S.result = { title: BDAY_END.title, big: euro(LADDER[N - 1]), text: BDAY_END.text(rightCount()) };
+  else if (reason === "won") S.result = { title: "Alle Fragen richtig!", big: euro(LADDER[N - 1]), text: "Du kennst das Geburtstagskind wie kein anderer." };
+  else if (reason === "quit") S.result = { title: "Ausgestiegen", big: euro(S.current > 0 ? LADDER[S.current - 1] : 0), text: "Klug gespielt. Diesen Betrag nimmst du mit." };
   else {
     const a = secured();
-    S.result = { title: "Leider falsch", amount: a, text: a > 0 ? "Zum Glück war eine Sicherheitsstufe erreicht." : "Diesmal ging's leer aus." };
+    S.result = { title: "Leider falsch", big: euro(a), text: a > 0 ? "Zum Glück war eine Sicherheitsstufe erreicht." : "Diesmal ging's leer aus." };
   }
   S.phase = "end";
   render();
-  if (reason === "won") confetti();
+  if (reason === "won" || reason === "birthday") confetti();
 }
 
 /* ---------- Darstellung ---------- */
@@ -410,21 +547,43 @@ function render() {
 
   if (screen === "result") {
     $("resultTitle").textContent = S.result.title;
-    $("win").textContent = euro(S.result.amount);
+    $("win").textContent = S.result.big;
     $("resultText").textContent = S.result.text;
     return;
   }
   if (screen !== "game") return;
 
   const q = QUESTIONS[S.current];
-  $("now").innerHTML = `Frage ${S.current + 1} · ${euro(LADDER[S.current])}<small>Gesichert: ${euro(secured())}</small>`;
+  const answered = S.marks.filter(m => m !== undefined).length;
+  $("now").innerHTML = `Frage ${S.current + 1} · ${euro(LADDER[S.current])}<small>${
+    S.bday ? `Richtig: ${rightCount()} von ${answered}` : `Gesichert: ${euro(secured())}`}</small>`;
 
   JOKERS.forEach(id => {
     $(id).classList.toggle("used", S.used.includes(id));
     $(id).disabled = S.used.includes(id) || S.phase !== "question";
   });
 
-  $("question").textContent = q.q;
+  // Fragenbild (nur Geburtstagsmodus)
+  const url = S.bday ? images[S.current] : null;
+  if (url) {
+    if ($("qimg").getAttribute("src") !== url) $("qimg").src = url;
+    $("qimg").alt = `Bild zu Frage ${S.current + 1}`;
+  }
+  $("qimg").classList.toggle("hidden", !url);
+  $("stage").classList.toggle("hasImg", !!url);
+
+  const qel = $("question");
+  qel.innerHTML = "";
+  if (q.lead) {
+    const lead = document.createElement("p");
+    lead.className = "lead";
+    lead.textContent = q.lead;
+    qel.appendChild(lead);
+  }
+  const qmain = document.createElement("div");
+  qmain.className = "qmain";
+  qmain.textContent = q.q;
+  qel.appendChild(qmain);
   $("answers").innerHTML = "";
   q.answers.forEach((text, i) => {
     const b = document.createElement("button");
@@ -435,7 +594,7 @@ function render() {
     if (S.phase === "question" && S.pending === i) b.classList.add("pending");
     if (S.phase === "locked" && S.selected === i) b.classList.add("selected");
     if (S.phase === "reveal") {
-      if (i === q.correct) b.classList.add("right");
+      if (isRight(i)) b.classList.add("right");
       else if (i === S.selected) b.classList.add("wrong");
     }
     b.disabled = S.phase !== "question";
@@ -447,27 +606,28 @@ function render() {
     lastHelper = S.helper;
     const h = $("helper");
     h.classList.toggle("hidden", !S.helper);
-    if (S.helper?.type === "aud") {
-      h.innerHTML = `<div class="bars">${S.helper.votes.map((v, i) => `
-        <div class="bar"><span>${S.removed.includes(i) ? "" : v + " %"}</span>
-        <div class="fill" style="height:${v * 0.85}%"></div><b class="cond">${LETTERS[i]}</b></div>`).join("")}</div>`;
-    } else if (S.helper?.type === "tel") {
-      h.innerHTML = `<p class="phone"></p>`;
-      h.querySelector(".phone").textContent = "„" + S.helper.msg + "“";
+    if (S.helper) {
+      const info = JOKER_INFO[S.helper.type];
+      h.innerHTML = `${info.icon}<div><h3></h3><p></p></div>`;
+      h.querySelector("h3").textContent = info.title;
+      h.querySelector("p").textContent = info.text;
     }
   }
 
   $("lockBtn").classList.toggle("hidden", !(S.phase === "question" && S.pending !== null));
   if (S.pending !== null) $("lockBtn").textContent = `Antwort ${LETTERS[S.pending]} einloggen`;
   $("nextBtn").classList.toggle("hidden", !canNext());
-  $("quitBtn").classList.toggle("hidden", S.phase !== "question");
+  $("nextBtn").textContent = S.bday && S.current === N - 1 ? "Zum Ergebnis" : "Nächste Frage";
+  $("quitBtn").classList.toggle("hidden", S.bday || S.phase !== "question");
   $("quitBtn").textContent = quitArmed ? "Wirklich aussteigen?" : "Aussteigen";
 
   $("ladder").innerHTML = "";
   for (let i = N - 1; i >= 0; i--) {
     const li = document.createElement("li");
-    li.innerHTML = `<span>${i + 1}</span><span>${euro(LADDER[i])}</span>`;
-    if (SAFE.includes(i)) li.classList.add("safe");
+    const mark = S.bday && S.marks[i] !== undefined
+      ? (S.marks[i] ? ' <span class="ok">✓</span>' : ' <span class="miss">✗</span>') : "";
+    li.innerHTML = `<span>${i + 1}${mark}</span><span>${euro(LADDER[i])}</span>`;
+    if (!S.bday && SAFE.includes(i)) li.classList.add("safe");
     if (i < S.current) li.classList.add("done");
     if (i === S.current) li.classList.add("current");
     $("ladder").appendChild(li);
@@ -481,15 +641,19 @@ $("rollBtn").onclick = () => { $("seed").value = randomSeed(); };
 $("lockBtn").onclick = lockIn;
 $("nextBtn").onclick = next;
 $("quitBtn").onclick = quit;
+$("helper").onclick = () => $("helper").classList.add("hidden");
 JOKERS.forEach(id => $(id).onclick = () => joker(id));
 $("fsBtn").onclick = () => document.documentElement.requestFullscreen?.();
+$("jAll").innerHTML = ICON_ALL;
+$("jOne").innerHTML = ICON_ONE;
 
 document.addEventListener("keydown", e => {
   const k = e.key.toLowerCase();
-  if (e.target.tagName === "INPUT") {        // im Seed-Feld nur Enter auswerten
-    if (k === "enter") startGame();
+  if (e.target.tagName === "INPUT") {        // im Seed-Feld / Schalter nur Enter auswerten
+    if (k === "enter") { e.preventDefault(); startGame(); }
     return;
   }
+  if (k === "escape") return $("helper").classList.add("hidden");
   if (k === "f") return document.documentElement.requestFullscreen?.();
   if (["a", "b", "c", "d"].includes(k)) return pick(LETTERS.indexOf(k.toUpperCase()));
   if (["1", "2", "3"].includes(k)) return joker(JOKERS[+k - 1]);
@@ -502,7 +666,7 @@ document.addEventListener("keydown", e => {
   }
 });
 
-/* ---------- Konfetti beim Gesamtsieg ---------- */
+/* ---------- Konfetti ---------- */
 function confetti() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const c = $("confetti"), ctx = c.getContext("2d");
@@ -528,8 +692,10 @@ function confetti() {
 }
 
 $("seed").value = randomSeed();
+if (mode === "birthday") prepareImages();
+updateStart();
 render();
-load();
+loadAll();
 </script>
 </body>
 </html>
