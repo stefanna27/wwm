@@ -5,7 +5,6 @@
   "levels": [
     [
       {
-        "lead": "Stau, Hupen, Drängeln – für viele gehört das zur Urlaubsanreise einfach dazu. Auf dem Weg nach Sylt ist Hupen allerdings völlig sinnlos: Man sitzt zwar im eigenen Auto, aber das Lenkrad hat dort nichts mehr zu sagen.",
         "q": "Wie kommt das Auto über den Hindenburgdamm auf die Insel?",
         "answers": [
           "Mit dem Autozug",
@@ -13,12 +12,12 @@
           "Bei Ebbe einfach ins Watt stellen, die Flut trägt es schon.",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 0
+        "correct": 0,
+        "lead": "Stau, Hupen, Drängeln – für viele gehört das zur Urlaubsanreise einfach dazu. Auf dem Weg nach Sylt ist Hupen allerdings völlig sinnlos: Man sitzt zwar im eigenen Auto, aber das Lenkrad hat dort nichts mehr zu sagen."
       }
     ],
     [
       {
-        "lead": "Im Hamburger Volksparkstadion hat sich ein Tier lange nach dem offiziellen Aussterben seiner Rasse gehalten, genauer gesagt bis 2018. Erwischt hat es am Ende kein Meteorit, sondern der erste Abstieg der Vereinsgeschichte.",
         "q": "Welchen Spitznamen trug der HSV, solange er nie aus der Bundesliga abgestiegen war?",
         "answers": [
           "Das Mammut",
@@ -26,12 +25,12 @@
           "Der Dino",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 2
+        "correct": 2,
+        "lead": "Im Hamburger Volksparkstadion hat sich ein Tier lange nach dem offiziellen Aussterben seiner Rasse gehalten, genauer gesagt bis 2018. Erwischt hat es am Ende kein Meteorit, sondern der erste Abstieg der Vereinsgeschichte."
       }
     ],
     [
       {
-        "lead": "Sie ist rund 42 Kilometer lang, schlängelt sich gemächlich durch die Landschaft und hat sogar eine Mündung. Trotzdem fließt durch sie kein Fluss ins Meer, eher kommt das Meer ins Land. An ihrem innersten Ende liegt Schleswig.",
         "q": "Was ist die Schlei?",
         "answers": [
           "Ein Nebenfluss der Eider",
@@ -39,12 +38,12 @@
           "Ein aufgestauter Kanal",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 1
+        "correct": 1,
+        "lead": "Sie ist rund 42 Kilometer lang, schlängelt sich gemächlich durch die Landschaft und hat sogar eine Mündung. Trotzdem fließt durch sie kein Fluss ins Meer, eher kommt das Meer ins Land. An ihrem innersten Ende liegt Schleswig."
       }
     ],
     [
       {
-        "lead": "Bei Volkswagen hat jedes Originalteil eine Teilenummer, eine Qualitätskontrolle und einen festen Platz im Ersatzteilkatalog. Ein Teil wird seit Jahrzehnten in riesigen Stückzahlen verkauft, passt aber in kein einziges Auto. Seine Nummer lautet 199 398 500 A.",
         "q": "Um welches Volkswagen-Originalteil handelt es sich?",
         "answers": [
           "Die Currywurst",
@@ -52,12 +51,12 @@
           "Der Wackeldackel",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 0
+        "correct": 0,
+        "lead": "Bei Volkswagen hat jedes Originalteil eine Teilenummer, eine Qualitätskontrolle und einen festen Platz im Ersatzteilkatalog. Ein Teil wird seit Jahrzehnten in riesigen Stückzahlen verkauft, passt aber in kein einziges Auto. Seine Nummer lautet 199 398 500 A."
       }
     ],
     [
       {
-        "lead": "Pilzköpfe im Schnee: Wer jetzt an Champignons in der Hüttenküche denkt, liegt knapp daneben. Im März 1965 standen vier junge Männer aus Liverpool in Obertauern auf Skiern, und keiner von ihnen konnte Ski fahren. Den passenden Filmtitel hatten sie zum Glück schon dabei.",
         "q": "Wie heißt der Beatles-Film, für den damals in Obertauern gedreht wurde?",
         "answers": [
           "Yellow Submarine",
@@ -65,12 +64,12 @@
           "Help!",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 2
+        "correct": 2,
+        "lead": "Pilzköpfe im Schnee: Wer jetzt an Champignons in der Hüttenküche denkt, liegt knapp daneben. Im März 1965 standen vier junge Männer aus Liverpool in Obertauern auf Skiern, und keiner von ihnen konnte Ski fahren. Den passenden Filmtitel hatten sie zum Glück schon dabei."
       }
     ],
     [
       {
-        "lead": "Stundenlang Schlange stehen, Papiere vorzeigen und hoffen, dass der Beamte gute Laune hat – nein, hier geht es nicht ums Bürgeramt. Bei Helmstedt begann bis 1990 die Fahrt durch die DDR nach West-Berlin. Dort hieß der berühmteste Kontrollpunkt „Charlie“.",
         "q": "Wie hieß der alliierte Kontrollpunkt bei Helmstedt?",
         "answers": [
           "Checkpoint Alpha",
@@ -78,12 +77,12 @@
           "Checkpoint Delta",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 0
+        "correct": 0,
+        "lead": "Stundenlang Schlange stehen, Papiere vorzeigen und hoffen, dass der Beamte gute Laune hat – nein, hier geht es nicht ums Bürgeramt. Bei Helmstedt begann bis 1990 die Fahrt durch die DDR nach West-Berlin. Dort hieß der berühmteste Kontrollpunkt „Charlie“."
       }
     ],
     [
       {
-        "lead": "Für den längsten Abschlag aller Zeiten braucht man drei Dinge: einen ordentlichen Schwung, keinen Luftwiderstand und möglichst wenig Schwerkraft. Alan Shepard hatte 1971 alles davon, nur keinen richtigen Schläger. Er schraubte sich einen Schlägerkopf an einen Greifstiel für Gesteinsproben.",
         "q": "Wo hat Alan Shepard 1971 Golfbälle geschlagen?",
         "answers": [
           "Am Südpol",
@@ -91,12 +90,12 @@
           "Auf dem Mount Everest",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 1
+        "correct": 1,
+        "lead": "Für den längsten Abschlag aller Zeiten braucht man drei Dinge: einen ordentlichen Schwung, keinen Luftwiderstand und möglichst wenig Schwerkraft. Alan Shepard hatte 1971 alles davon, nur keinen richtigen Schläger. Er schraubte sich einen Schlägerkopf an einen Greifstiel für Gesteinsproben."
       }
     ],
     [
       {
-        "lead": "Dass Wildern strafbar ist, weiß jeder Förster. Weniger bekannt ist, dass es auch eine städtische Variante gibt: Sie findet hinterm Busch, am Bauzaun oder an der Hauswand statt und hat mit Rehen herzlich wenig zu tun. Meist ist das zwar nur eine Ordnungswidrigkeit, billig wird es trotzdem nicht unbedingt.",
         "q": "Wie viel Bußgeld kann Wildpinkeln in manchen deutschen Städten im Höchstfall kosten?",
         "answers": [
           "500 €",
@@ -104,12 +103,12 @@
           "5.000 €",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 2
+        "correct": 2,
+        "lead": "Dass Wildern strafbar ist, weiß jeder Förster. Weniger bekannt ist, dass es auch eine städtische Variante gibt: Sie findet hinterm Busch, am Bauzaun oder an der Hauswand statt und hat mit Rehen herzlich wenig zu tun. Meist ist das zwar nur eine Ordnungswidrigkeit, billig wird es trotzdem nicht unbedingt."
       }
     ],
     [
       {
-        "lead": "In Obertauern wird die Gamsmilch in einem Gefäß serviert, das wie ein Zylinder aussieht, der nach oben hin breiter wird – streng genommen also ein Kegelstumpf. Zylinder haben bekanntlich einen kreisrunden Boden und Deckel, und bei Kreisen klingelt das Gedächtnis: π·r² und 2·π·r vergisst man sein Leben lang nicht. Aber wie steht es mit der Anwendung dieses Wissens?",
         "q": "Wie viel kostet eine Gamsmilch in der Gamsmilchbar in Obertauern? (Stand 01.12.2026)",
         "answers": [
           "5,90 €",
@@ -117,12 +116,12 @@
           "9,10 €",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 1
+        "correct": 1,
+        "lead": "In Obertauern wird die Gamsmilch in einem Gefäß serviert, das wie ein Zylinder aussieht, der nach oben hin breiter wird – streng genommen also ein Kegelstumpf. Zylinder haben bekanntlich einen kreisrunden Boden und Deckel, und bei Kreisen klingelt das Gedächtnis: π·r² und 2·π·r vergisst man sein Leben lang nicht. Aber wie steht es mit der Anwendung dieses Wissens?"
       }
     ],
     [
       {
-        "lead": "Kleine Länder haben große Vorteile: kurze Wege, wenig Verwaltung und meist ein ziemlich angenehmes Steuerrecht. Das Volkswagen-Werk in Wolfsburg hat zwar weder eine eigene Fahne noch eine Nationalhymne, bringt es aber auf rund 6,5 Quadratkilometer Fläche. Damit bietet es ziemlich genau dreimal mehr Platz als ein ganzer europäischer Staat.",
         "q": "Welcher Staat ist gemeint?",
         "answers": [
           "San Marino",
@@ -130,12 +129,12 @@
           "Liechtenstein",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 1
+        "correct": 1,
+        "lead": "Kleine Länder haben große Vorteile: kurze Wege, wenig Verwaltung und meist ein ziemlich angenehmes Steuerrecht. Das Volkswagen-Werk in Wolfsburg hat zwar weder eine eigene Fahne noch eine Nationalhymne, bringt es aber auf rund 6,5 Quadratkilometer Fläche. Damit bietet es ziemlich genau dreimal mehr Platz als ein ganzer europäischer Staat."
       }
     ],
     [
       {
-        "lead": "Ornithologen hätten auf dem Golfplatz ihre helle Freude: Dort wimmelt es von Birdies, Eagles und Albatrossen. Ein Vogel ist allerdings so selten, dass ihn in der Geschichte des Golfsports nur eine Handvoll Spieler je zu Gesicht bekommen hat. Er steht für vier Schläge unter Par.",
         "q": "Wie heißt dieser seltenste aller Golfvögel?",
         "answers": [
           "Kondor",
@@ -143,12 +142,12 @@
           "Pinguin",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 0
+        "correct": 0,
+        "lead": "Ornithologen hätten auf dem Golfplatz ihre helle Freude: Dort wimmelt es von Birdies, Eagles und Albatrossen. Ein Vogel ist allerdings so selten, dass ihn in der Geschichte des Golfsports nur eine Handvoll Spieler je zu Gesicht bekommen hat. Er steht für vier Schläge unter Par."
       }
     ],
     [
       {
-        "lead": "Es heißt Flusspferd, hat mit Pferden aber ungefähr so viel zu tun wie die Gamsmilch mit einer Gams. In Kenia döst es tagsüber scheinbar gemütlich im Wasser und gilt trotzdem als eines der gefährlichsten Tiere Afrikas. Seine Verwandtschaft würde man allerdings nie im Leben erraten.",
         "q": "Wer ist der nächste lebende Verwandte des Flusspferds?",
         "answers": [
           "Das Schwein",
@@ -156,12 +155,12 @@
           "Das Nashorn",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 1
+        "correct": 1,
+        "lead": "Es heißt Flusspferd, hat mit Pferden aber ungefähr so viel zu tun wie die Gamsmilch mit einer Gams. In Kenia döst es tagsüber scheinbar gemütlich im Wasser und gilt trotzdem als eines der gefährlichsten Tiere Afrikas."
       }
     ],
     [
       {
-        "lead": "Gespenster erscheinen bekanntlich um Mitternacht, im Dunkeln und am liebsten in alten Burgen. Auf dem höchsten Berg des Harzes läuft es genau andersherum: Dieses Gespenst braucht Sonne im Rücken und Nebel vor der Nase. Außerdem sieht es seinem Beobachter verdächtig ähnlich.",
         "q": "Was ist das Brockengespenst?",
         "answers": [
           "Der eigene Schatten auf einer Nebelwand",
@@ -169,12 +168,12 @@
           "Eine Hexe aus Goethes „Faust“",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 0
+        "correct": 0,
+        "lead": "Gespenster erscheinen bekanntlich um Mitternacht, im Dunkeln und am liebsten in alten Burgen. Auf dem höchsten Berg des Harzes läuft es genau andersherum: Dieses Gespenst braucht Sonne im Rücken und Nebel vor der Nase. Außerdem sieht es seinem Beobachter verdächtig ähnlich."
       }
     ],
     [
       {
-        "lead": "Braunkohlebagger sind nicht gerade für ihr Fingerspitzengefühl bekannt. Trotzdem kam in den 1990er-Jahren im Helmstedter Revier, im Tagebau Schöningen, etwas ans Licht, das Archäologen weltweit aus dem Häuschen brachte. Es lag rund 200.000 Jahre im Schlamm und war erstaunlich gut in Schuss.",
         "q": "Was wurde dort gefunden?",
         "answers": [
           "Der älteste Faustkeil Europas",
@@ -182,12 +181,12 @@
           "Die ältesten vollständig erhaltenen Holzspeere der Welt",
           "Scheiß egal, ich habe Geburtstag!"
         ],
-        "correct": 2
+        "correct": 2,
+        "lead": "Braunkohlebagger sind nicht gerade für ihr Fingerspitzengefühl bekannt. Trotzdem kam in den 1990er-Jahren im Helmstedter Revier, im Tagebau Schöningen, etwas ans Licht, das Archäologen weltweit aus dem Häuschen brachte. Es lag rund 200.000 Jahre im Schlamm und war erstaunlich gut in Schuss."
       }
     ],
     [
       {
-        "lead": "Geburtstag ist doch was Schönes. Alle freuen sich für einen, und denken muss man auch nicht. Genießen heißt das Stichwort. Doch plötzlich fällt dir auf: Moment, heute auf den Tag genau sind Stefan und ich 100 Jahre alt. Du fragst dich, wann du zusammen mit deiner Frau und beiden Söhnen wohl 234 Jahre alt bist.",
         "q": "An welchem Tag wird der vierköpfige Ausschnitt der Familie Napirata 234 Jahre alt?",
         "answers": [
           "12.03.2036",
@@ -195,7 +194,8 @@
           "28.09.2035",
           "02.12.2035"
         ],
-        "correct": 3
+        "correct": 3,
+        "lead": "Geburtstag ist doch was Schönes. Alle freuen sich für einen, und denken muss man auch nicht. Genießen heißt das Stichwort. Doch plötzlich fällt dir auf: Moment, heute auf den Tag genau sind Stefan und ich 100 Jahre alt. Du fragst dich, wann du zusammen mit deiner Frau und beiden Söhnen wohl 234 Jahre alt bist."
       }
     ]
   ]
