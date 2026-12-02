@@ -96,12 +96,12 @@
     ],
     [
       {
-        "lead": "Wilderer stellt man sich mit Flinte im nächtlichen Wald vor, auf der Pirsch nach dem Hirsch des Försters. Das Strafgesetzbuch kennt aber auch eine deutlich nassere Variante. Sie trifft jeden, der ohne Erlaubnis in fremden Gewässern die Angel auswirft.",
-        "q": "Wie heißt dieser Straftatbestand im StGB?",
+        "lead": "Dass Wildern strafbar ist, weiß jeder Förster. Weniger bekannt ist, dass es auch eine städtische Variante gibt: Sie findet hinterm Busch, am Bauzaun oder an der Hauswand statt und hat mit Rehen herzlich wenig zu tun. Meist ist das zwar nur eine Ordnungswidrigkeit, billig wird es trotzdem nicht unbedingt.",
+        "q": "Wie viel Bußgeld kann Wildpinkeln in manchen deutschen Städten im Höchstfall kosten?",
         "answers": [
-          "Angelraub",
-          "Heringsdiebstahl",
-          "Fischwilderei",
+          "500 €",
+          "1.000 €",
+          "5.000 €",
           "Scheiß egal, ich habe Geburtstag!"
         ],
         "correct": 2

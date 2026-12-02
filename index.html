@@ -107,8 +107,9 @@
   .answer.gone { visibility: hidden; }
   .answer.pending .shape { background: var(--lock); padding: 4px; }
   .answer.selected .shape, .answer.selected .inner { background: var(--lock); color: #111; }
-  .answer.right .shape, .answer.right .inner { background: var(--right); color: #fff; animation: blink .4s 3; }
+  .answer.right .shape, .answer.right .inner { background: var(--right); color: #fff; }
   .answer.wrong .shape, .answer.wrong .inner { background: var(--wrong); color: #fff; }
+  .answer.picked .shape, .answer.picked .inner { animation: blink .4s 3; }   /* nur die gewählte Antwort blinkt */
   .answer.selected .letter, .answer.right .letter, .answer.wrong .letter { color: inherit; }
   @keyframes blink { 50% { opacity: .55; } }
 
@@ -129,11 +130,14 @@
   #result h2 { font-size: 3em; margin: 0; }
   .win { font-size: clamp(4rem, 12vw, 10rem); color: var(--gold); line-height: 1.1; }
   #result p { color: var(--muted); margin-bottom: 2rem; }
+  .sadCloud { width: clamp(5rem, 10vw, 8rem); fill: var(--muted); margin-bottom: .5rem; }
+  .win.lost { color: var(--muted); text-decoration: line-through; text-decoration-thickness: .07em; }
+  body.sad { --bg: #262B36; --bg2: #4B5365; --panel: #343B4A; --ink: #EEF1F7; --muted: #B4BCCB; --line: #6B7487; --gold: #C9D0DD; }
 
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
   @media (prefers-reduced-motion: reduce) {
     #confetti { display: none; }
-    .answer.right .shape, .answer.right .inner, .helper { animation: none; }
+    .answer.picked .shape, .answer.picked .inner, .helper { animation: none; }
     .switch, .switch::after { transition: none; }
   }
 </style>
@@ -197,6 +201,10 @@
 </section>
 
 <section id="result" class="hidden">
+  <svg class="sadCloud hidden" id="sadCloud" viewBox="0 0 64 56" aria-hidden="true">
+    <path d="M17 36h31a11 11 0 0 0 1-22 15 15 0 0 0-29-3A12 12 0 0 0 17 36z"/>
+    <path d="M22 43l-3 8M34 43l-3 8M46 43l-3 8" style="fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round"/>
+  </svg>
   <h2 class="cond" id="resultTitle"></h2>
   <div class="win cond" id="win"></div>
   <p id="resultText"></p>
@@ -217,9 +225,11 @@ const LOCK_DELAY = 2500;        // Spannungspause nach dem Einloggen (ms)
 const JOKE = "Scheiß egal, ich habe Geburtstag!";   // ersetzt in Frage 1–14 eine falsche Antwort
 const IMG_DIR = "Bilder";                            // Bilder heißen Frage_1 … Frage_15
 const IMG_EXT = ["jpg", "jpeg", "png", "webp", "gif", "JPG", "JPEG", "PNG"];
-const BDAY_END = {
-  title: "Alles Gute zum Geburtstag!",
-  text: n => `${n} von 15 Fragen richtig – die Million gibt's heute trotzdem.`
+const BDAY_END = {             // Ende im Geburtstagsmodus, je nach Millionenfrage
+  win:  { title: "Alles Gute zum Geburtstag!",
+          text: n => `${n} von 15 Fragen richtig – und die Million obendrauf!` },
+  lose: { title: "Oh nein – die Million ist weg!",
+          text: n => `${n} von 15 Fragen richtig. Kein Grund zur Trauer: Geburtstag ist trotzdem!` }
 };
 /* ========================================================= */
 
@@ -453,6 +463,8 @@ async function startGame() {
 
 function backToStart() {
   S.phase = "start";
+  document.body.classList.remove("sad");
+  stopFx();
   $("seed").value = randomSeed();
   render();
   updateStart();
@@ -526,7 +538,11 @@ function quit() {
 }
 
 function finish(reason) {
-  if (reason === "birthday") S.result = { title: BDAY_END.title, big: euro(LADDER[N - 1]), text: BDAY_END.text(rightCount()) };
+  if (reason === "birthday") {
+    const won = !!S.marks[N - 1];             // Millionenfrage: nur eine richtige Antwort
+    const e = won ? BDAY_END.win : BDAY_END.lose;
+    S.result = { title: e.title, big: euro(LADDER[N - 1]), text: e.text(rightCount()), sad: !won };
+  }
   else if (reason === "won") S.result = { title: "Alle Fragen richtig!", big: euro(LADDER[N - 1]), text: "Du kennst das Geburtstagskind wie kein anderer." };
   else if (reason === "quit") S.result = { title: "Ausgestiegen", big: euro(S.current > 0 ? LADDER[S.current - 1] : 0), text: "Klug gespielt. Diesen Betrag nimmst du mit." };
   else {
@@ -535,7 +551,8 @@ function finish(reason) {
   }
   S.phase = "end";
   render();
-  if (reason === "won" || reason === "birthday") confetti();
+  if (reason === "won" || (reason === "birthday" && !S.result.sad)) confetti();
+  else if (reason === "birthday") rain();
 }
 
 /* ---------- Darstellung ---------- */
@@ -548,6 +565,9 @@ function render() {
   if (screen === "result") {
     $("resultTitle").textContent = S.result.title;
     $("win").textContent = S.result.big;
+    $("win").classList.toggle("lost", !!S.result.sad);
+    $("sadCloud").classList.toggle("hidden", !S.result.sad);
+    document.body.classList.toggle("sad", !!S.result.sad);
     $("resultText").textContent = S.result.text;
     return;
   }
@@ -596,6 +616,7 @@ function render() {
     if (S.phase === "reveal") {
       if (isRight(i)) b.classList.add("right");
       else if (i === S.selected) b.classList.add("wrong");
+      if (i === S.selected) b.classList.add("picked");
     }
     b.disabled = S.phase !== "question";
     b.onclick = () => pick(i);
@@ -666,9 +687,43 @@ document.addEventListener("keydown", e => {
   }
 });
 
-/* ---------- Konfetti ---------- */
+/* ---------- Effekte: Konfetti und Regen ---------- */
+let fxRun = 0;                     // laufender Effekt; neuer Wert beendet den alten
+function stopFx() {
+  fxRun++;
+  const c = $("confetti");
+  c.getContext("2d").clearRect(0, 0, c.width, c.height);
+}
+
+function rain() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const run = ++fxRun;
+  const c = $("confetti"), ctx = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const drops = Array.from({ length: 260 }, () => ({
+    x: Math.random() * c.width * 1.2, y: -Math.random() * c.height,
+    l: 14 + Math.random() * 20, v: 10 + Math.random() * 8
+  }));
+  let f = 0;
+  (function draw() {
+    if (run !== fxRun) return;
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.strokeStyle = "rgba(180, 200, 230, .5)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    drops.forEach(d => {
+      ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 3, d.y + d.l);
+      d.y += d.v; d.x -= 1.2;
+      if (d.y > c.height && f < 480) { d.y = -d.l; d.x = Math.random() * c.width * 1.2; }
+    });
+    ctx.stroke();
+    if (++f < 600) requestAnimationFrame(draw); else ctx.clearRect(0, 0, c.width, c.height);
+  })();
+}
+
 function confetti() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const run = ++fxRun;
   const c = $("confetti"), ctx = c.getContext("2d");
   c.width = innerWidth; c.height = innerHeight;
   const colors = ["#F2C14E", "#FFFFFF", "#5B6BC0", "#F39A2B"];
@@ -681,6 +736,7 @@ function confetti() {
   }));
   let f = 0;
   (function draw() {
+    if (run !== fxRun) return;
     ctx.clearRect(0, 0, c.width, c.height);
     p.forEach(o => {
       o.x += o.vx; o.y += o.vy; o.r += o.vr;
