@@ -220,6 +220,7 @@ const FILES = {
   birthday: "geburtstag.json"   // Geburtstagsmodus: feste Fragen, erste Frage je Stufe
 };
 const LOCK_DELAY = 2500;        // Spannungspause nach dem Einloggen (ms)
+const ONLY_PICKED = true;       // true: Auflösung nur für die gewählte Antwort (grün oder rot), andere bleiben neutral
 
 // Geburtstagsmodus
 const JOKE = "Scheiß egal, ich habe Geburtstag!";   // ersetzt in Frage 1–14 eine falsche Antwort
@@ -614,9 +615,9 @@ function render() {
     if (S.phase === "question" && S.pending === i) b.classList.add("pending");
     if (S.phase === "locked" && S.selected === i) b.classList.add("selected");
     if (S.phase === "reveal") {
-      if (isRight(i)) b.classList.add("right");
-      else if (i === S.selected) b.classList.add("wrong");
-      if (i === S.selected) b.classList.add("picked");
+      const picked = i === S.selected;
+      if (picked) b.classList.add("picked", isRight(i) ? "right" : "wrong");
+      else if (!ONLY_PICKED && isRight(i)) b.classList.add("right");
     }
     b.disabled = S.phase !== "question";
     b.onclick = () => pick(i);
